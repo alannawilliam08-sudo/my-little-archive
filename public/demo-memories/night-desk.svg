@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="lampLight" cx="46%" cy="54%" r="52%">
+      <stop offset="0%" stop-color="#FFF2CF" stop-opacity="0.95"/>
+      <stop offset="38%" stop-color="#E5B97C" stop-opacity="0.48"/>
+      <stop offset="76%" stop-color="#6A5647" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3C322A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#3C322A"/>
+  <!-- Wooden desk surface -->
+  <rect x="0" y="470" width="800" height="330" fill="#5A4A3E"/>
+  <rect width="800" height="800" fill="url(#lampLight)"/>
+  <!-- Brass desk lamp -->
+  <path d="M560,560 L668,560 L654,536 L574,536 Z" fill="#B6915F"/>
+  <path d="M614,536 L614,295 Q614,242 548,242 L470,242" fill="none" stroke="#C49E6A" stroke-width="11" stroke-linecap="round"/>
+  <path d="M396,298 Q470,206 544,298 Z" fill="#768772"/>
+  <ellipse cx="470" cy="298" rx="74" ry="12" fill="#F9E2B0"/>
+  <!-- Open cream diary under lamp -->
+  <g transform="translate(155,540)">
+    <rect x="10" y="18" width="320" height="165" rx="8" fill="#2A221C" opacity="0.32"/>
+    <rect x="0" y="0" width="320" height="168" rx="6" fill="#FAF7F2"/>
+    <line x1="160" y1="0" x2="160" y2="168" stroke="#E2D9CE" stroke-width="3"/>
+    <g stroke="#B8A99A" stroke-width="2.5" opacity="0.65">
+      <line x1="28" y1="36" x2="134" y2="36"/>
+      <line x1="28" y1="58" x2="122" y2="58"/>
+      <line x1="28" y1="80" x2="138" y2="80"/>
+      <line x1="28" y1="102" x2="108" y2="102"/>
+      <line x1="186" y1="36" x2="292" y2="36"/>
+      <line x1="186" y1="58" x2="278" y2="58"/>
+      <line x1="186" y1="80" x2="288" y2="80"/>
+    </g>
+    <!-- Fountain pen resting diagonally -->
+    <line x1="215" y1="138" x2="342" y2="86" stroke="#4A3F35" stroke-width="7" stroke-linecap="round"/>
+    <line x1="215" y1="138" x2="202" y2="144" stroke="#D1AA6F" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

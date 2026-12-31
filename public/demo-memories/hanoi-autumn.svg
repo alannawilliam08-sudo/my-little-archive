@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7C98B"/>
+      <stop offset="100%" stop-color="#D7B270"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A3F35" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4A3F35" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm Hanoi ochre plaster wall -->
+  <rect width="800" height="800" fill="url(#wall)"/>
+  <rect width="800" height="800" fill="url(#shade)"/>
+  <!-- Indochine louvered green shutters -->
+  <rect x="235" y="135" width="330" height="390" rx="4" fill="#5A6C59"/>
+  <rect x="255" y="155" width="135" height="350" fill="#6F836D"/>
+  <rect x="410" y="155" width="135" height="350" fill="#6F836D"/>
+  <!-- Shutter slats -->
+  <g stroke="#4E5F4D" stroke-width="4" opacity="0.72">
+    <line x1="268" y1="190" x2="378" y2="190"/>
+    <line x1="268" y1="220" x2="378" y2="220"/>
+    <line x1="268" y1="250" x2="378" y2="250"/>
+    <line x1="268" y1="280" x2="378" y2="280"/>
+    <line x1="268" y1="310" x2="378" y2="310"/>
+    <line x1="268" y1="340" x2="378" y2="340"/>
+    <line x1="268" y1="370" x2="378" y2="370"/>
+    <line x1="268" y1="400" x2="378" y2="400"/>
+    <line x1="268" y1="430" x2="378" y2="430"/>
+    <line x1="422" y1="190" x2="532" y2="190"/>
+    <line x1="422" y1="220" x2="532" y2="220"/>
+    <line x1="422" y1="250" x2="532" y2="250"/>
+    <line x1="422" y1="280" x2="532" y2="280"/>
+    <line x1="422" y1="310" x2="532" y2="310"/>
+    <line x1="422" y1="340" x2="532" y2="340"/>
+    <line x1="422" y1="370" x2="532" y2="370"/>
+    <line x1="422" y1="400" x2="532" y2="400"/>
+    <line x1="422" y1="430" x2="532" y2="430"/>
+  </g>
+  <!-- Sunlight dappled shadow -->
+  <polygon points="0,0 440,0 140,800 0,800" fill="#FFF8E2" opacity="0.22"/>
+  <!-- Sidewalk & fallen autumn leaves -->
+  <rect x="0" y="640" width="800" height="160" fill="#BFA892"/>
+  <g opacity="0.88">
+    <ellipse cx="145" cy="702" rx="18" ry="8" transform="rotate(-18 145 702)" fill="#C97C4B"/>
+    <ellipse cx="268" cy="734" rx="16" ry="7" transform="rotate(22 268 734)" fill="#D99B52"/>
+    <ellipse cx="448" cy="712" rx="20" ry="8" transform="rotate(-12 448 712)" fill="#B86B43"/>
+    <ellipse cx="622" cy="740" rx="17" ry="7" transform="rotate(15 622 740)" fill="#D99B52"/>
+    <ellipse cx="545" cy="686" rx="15" ry="6" transform="rotate(-28 545 686)" fill="#C97C4B"/>
+  </g>
+  <!-- Overhanging autumn branch -->
+  <path d="M800,70 Q670,130 560,110 Q495,95 455,140" fill="none" stroke="#5D4B3C" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="665" cy="116" rx="24" ry="11" transform="rotate(-20 665 116)" fill="#C88248"/>
+  <ellipse cx="595" cy="100" rx="22" ry="10" transform="rotate(16 595 100)" fill="#D99E54"/>
+  <ellipse cx="515" cy="126" rx="20" ry="9" transform="rotate(-14 515 126)" fill="#8A9A86"/>
+</svg>

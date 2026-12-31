@@ -1,0 +1,235 @@
+{
+  "app": {
+    "name": "MY LITTLE ARCHIVE",
+    "tagline": "Góc giấy tĩnh lặng lưu giữ những ngày bình thường",
+    "previewBadge": "Chế độ Xem trước",
+    "previewNotice": "Đang trải nghiệm với dữ liệu mẫu song ngữ. Mọi chỉnh sửa của cậu được lưu cục bộ trong trình duyệt này.",
+    "resetDemo": "Khôi phục dữ liệu mẫu"
+  },
+  "nav": {
+    "home": "Trang chủ (Bàn làm việc)",
+    "homeTitle": "Trang chủ",
+    "homeMobile": "Trang chủ",
+    "journal": "01. Nhật ký cá nhân",
+    "journalShort": "Nhật ký",
+    "memories": "02. Hộp kỷ niệm",
+    "memoriesShort": "Kỷ niệm",
+    "years": "03. Hành trình từng năm",
+    "yearsShort": "Từng năm",
+    "export": "Sao lưu dữ liệu",
+    "logout": "Đăng xuất",
+    "exitPreview": "Thoát Xem trước",
+    "newAction": "+ Viết mới",
+    "language": "Ngôn ngữ"
+  },
+  "auth": {
+    "welcome": "Chào mừng trở lại góc bàn quen thuộc",
+    "subtitle": "Đăng nhập để mở cuốn nhật ký riêng tư, hộp kỷ niệm và niên giám mỗi năm của cậu.",
+    "signInTab": "Đăng nhập",
+    "signUpTab": "Tạo lưu trữ",
+    "emailLabel": "Địa chỉ email",
+    "emailPlaceholder": "ban@example.com",
+    "passwordLabel": "Mật khẩu",
+    "passwordPlaceholder": "Ít nhất 6 ký tự",
+    "signInButton": "Mở Kho Lưu Trữ",
+    "signUpButton": "Bắt Đầu Lưu Trữ",
+    "googleButton": "Tiếp tục với Google",
+    "orDivider": "hoặc",
+    "previewTitle": "Trải nghiệm ngay lập tức",
+    "previewDesc": "Khám phá những trang nhật ký song ngữ, hộp ảnh Polaroid và hành trình 2024–2026 trước khi kết nối Supabase.",
+    "previewCta": "Vào Chế độ Xem trước",
+    "supabaseNotConfigured": "Chưa cấu hình khóa Supabase. Cậu có thể trải nghiệm đầy đủ ở Chế độ Xem trước hoặc thêm khóa vào .env.local.",
+    "checkEmail": "Vui lòng kiểm tra hộp thư để xác nhận email, sau đó đăng nhập lại nhé.",
+    "invalidCredentials": "Không thể đăng nhập. Vui lòng kiểm tra lại email và mật khẩu.",
+    "privacyFooter": "Riêng tư tuyệt đối · Bảo vệ bởi Row Level Security"
+  },
+  "home": {
+    "greetingMorning": "Chào buổi sáng",
+    "greetingAfternoon": "Chào buổi chiều",
+    "greetingEvening": "Chào buổi tối",
+    "deskSubtitle": "Hít một hơi thật chậm. Ở đây không có điều gì vội vã.",
+    "promptLabel": "Gợi ý hôm nay",
+    "shufflePrompt": "Đổi câu hỏi",
+    "writeReflection": "Viết đôi dòng suy ngẫm",
+    "recentPages": "Những trang viết gần đây",
+    "viewAllJournal": "Mở nhật ký",
+    "noRecentEntries": "Những trang giấy kem đang chờ dòng chữ đầu tiên của cậu.",
+    "yearShortcutLabel": "Niên giám cá nhân",
+    "yearShortcutTitle": "Hành trình năm",
+    "yearShortcutCta": "Mở niên giám",
+    "featuredMemoryLabel": "Khoảnh khắc lưu giữ",
+    "openMemoryHint": "Nhấn để lật mặt sau",
+    "prompts": [
+      "Hôm nay điều gì đã khiến cậu mỉm cười?",
+      "Cậu vừa khám phá ra điều gì mới về chính mình?",
+      "Có khoảnh khắc nhỏ nào hôm nay cậu ước mình có thể nhớ mãi không?",
+      "Khoảnh khắc bình yên nhất trong ngày hôm nay của cậu là lúc nào?",
+      "Một chi tiết nhỏ hôm nay khiến cậu thấy như một thước phim đẹp.",
+      "Hôm nay cậu bất chợt nhớ đến ai, và muốn nhắn nhủ họ điều gì thật dịu dàng?",
+      "Một âm thanh, mùi hương hay vệt nắng dịu nào hôm nay vẫn còn đọng lại trong cậu?",
+      "Điều gì bây giờ đã nhẹ lòng hơn so với vài tháng trước?",
+      "Nếu hôm nay là một chương trong cuốn sách cuộc đời, cậu sẽ đặt tên chương là gì?"
+    ]
+  },
+  "journal": {
+    "title": "Nhật ký cá nhân",
+    "subtitle": "Những trang giấy chậm rãi ghi lại ngày thường và suy tư.",
+    "newEntry": "Trang mới",
+    "searchPlaceholder": "Tìm kiếm trang viết, kỷ niệm, cụm từ...",
+    "allTags": "Tất cả",
+    "draftBadge": "Bản nháp",
+    "emptyTitle": "Chưa có trang viết nào ở đây",
+    "emptySubtitle": "Hãy thử bỏ bộ lọc, hoặc mở một tờ giấy kem mới tinh.",
+    "openFreshPage": "Bắt đầu trang mới",
+    "editor": {
+      "backToJournal": "Quay lại Nhật ký cá nhân",
+      "dateLabel": "Ngày tháng",
+      "titlePlaceholder": "Đặt một tiêu đề thật dịu cho trang này...",
+      "bodyPlaceholder": "Cứ viết tự nhiên như đang thủ thỉ với một người bạn cũ...",
+      "tagsLabel": "Thẻ cảm xúc",
+      "addCustomTagPlaceholder": "Thêm thẻ riêng...",
+      "addTag": "Thêm",
+      "addMedia": "Đính kèm ảnh hoặc video",
+      "uploadingMedia": "Đang tải lên...",
+      "mediaHint": "Ảnh & video ngắn",
+      "promptUsed": "Gợi ý hôm nay",
+      "saving": "Đang lưu nháp...",
+      "saved": "Đã lưu vào góc riêng tư",
+      "unsaved": "Có thay đổi chưa lưu",
+      "publish": "Lưu trang viết",
+      "update": "Cập nhật trang",
+      "saveDraft": "Lưu bản nháp",
+      "delete": "Xóa trang",
+      "deleteConfirmTitle": "Xóa trang nhật ký này?",
+      "deleteConfirmDesc": "Trang viết này sẽ bị xóa vĩnh viễn khỏi góc riêng tư của cậu.",
+      "cancel": "Giữ lại",
+      "confirmDelete": "Vâng, xóa đi",
+      "formatting": {
+        "bold": "In đậm",
+        "italic": "In nghiêng",
+        "quote": "Trích dẫn",
+        "heading": "Tiêu đề nhỏ",
+        "list": "Danh sách",
+        "preview": "Xem trước",
+        "write": "Viết"
+      }
+    },
+    "tags": {
+      "All": "Tất cả",
+      "Happiness": "Niềm vui",
+      "School": "Trường lớp",
+      "Family": "Gia đình",
+      "Travel": "Chuyến đi",
+      "Thoughts": "Suy tư"
+    }
+  },
+  "memories": {
+    "title": "Hộp kỷ niệm",
+    "subtitle": "Nơi cất giữ những tấm ảnh Polaroid cùng câu chuyện viết ở mặt sau.",
+    "viewPolaroid": "Lưới Polaroid",
+    "viewGallery": "Thư viện",
+    "viewMap": "Bản đồ",
+    "comingSoon": "Giai đoạn 3",
+    "addMemory": "Thêm kỷ niệm",
+    "emptyTitle": "Hộp kỷ niệm vẫn đang trống",
+    "emptySubtitle": "Ghim tấm Polaroid đầu tiên cùng người đồng hành, địa điểm và cảm xúc lúc ấy.",
+    "flipCard": "Lật mặt sau",
+    "flipToFront": "Xem ảnh",
+    "flipToBack": "Lật mặt sau",
+    "storyLabel": "Câu chuyện đằng sau",
+    "dateLabel": "Ngày tháng",
+    "locationLabel": "Địa điểm",
+    "peopleLabel": "Người đồng hành",
+    "photosCount": "ảnh",
+    "featuredBadge": "Khoảnh khắc lưu giữ",
+    "editMemory": "Chỉnh sửa",
+    "deleteMemory": "Xóa",
+    "deleteConfirmTitle": "Xóa kỷ niệm này?",
+    "deleteConfirmDesc": "Tấm ảnh Polaroid và câu chuyện đi kèm sẽ bị xóa khỏi hộp kỷ niệm.",
+    "modal": {
+      "createTitle": "Thêm kỷ niệm",
+      "editTitle": "Chỉnh sửa kỷ niệm",
+      "photosLabel": "Hình ảnh (có thể chọn nhiều ảnh)",
+      "uploadPhotos": "Chọn ảnh",
+      "captionLabel": "Chú thích viết tay",
+      "captionPlaceholder": "VD: Cơn mưa chiều muộn ngoài ban công",
+      "dateLabel": "Ngày tháng",
+      "locationLabel": "Địa điểm (không bắt buộc)",
+      "locationPlaceholder": "VD: Đà Lạt, Lâm Đồng",
+      "peopleLabel": "Người đồng hành",
+      "peoplePlaceholder": "Nhập tên rồi nhấn Enter",
+      "storyLabel": "Câu chuyện đằng sau",
+      "storyPlaceholder": "Không khí lúc đó thế nào? Vì sao cậu muốn lưu giữ khoảnh khắc này?",
+      "featureToggle": "Ghim làm Khoảnh khắc lưu giữ trên Trang chủ",
+      "save": "Lưu kỷ niệm",
+      "cancel": "Hủy"
+    }
+  },
+  "years": {
+    "title": "Hành trình từng năm",
+    "subtitle": "Niên giám cá nhân cho từng chương đời đã đi qua.",
+    "chapterLabel": "Chương",
+    "addYear": "Thêm năm",
+    "addYearModalTitle": "Mở một chương niên giám mới",
+    "addYearLabel": "Năm",
+    "addYearSubmit": "Tạo chương mới",
+    "threeWordsTitle": "Ba từ khóa của năm",
+    "threeWordsHint": "Nhấn vào từng thẻ để sửa",
+    "wordPlaceholder": "Một từ...",
+    "savedNotice": "Đã lưu vào góc riêng tư",
+    "savingNotice": "Đang lưu...",
+    "sections": {
+      "biggest_achievements": {
+        "title": "Thành tựu lớn nhất",
+        "placeholder": "Những cột mốc lặng lẽ, bước tiến đáng tự hào hay điều cậu đã kiên trì hoàn thành..."
+      },
+      "best_memories": {
+        "title": "Ký ức đẹp nhất",
+        "placeholder": "Những buổi hoàng hôn, cuộc trò chuyện, chuyến đi hay buổi chiều cậu vẫn mang theo..."
+      },
+      "hardest_challenges": {
+        "title": "Thử thách khó khăn nhất",
+        "placeholder": "Những giai đoạn chênh vênh và cách cậu đã bước qua..."
+      },
+      "how_i_changed": {
+        "title": "Sự thay đổi của bản thân",
+        "placeholder": "Sự dịu dàng mới, những ranh giới rõ ràng hơn hay cách cậu trưởng thành thầm lặng..."
+      },
+      "people_who_mattered": {
+        "title": "Những người quan trọng",
+        "placeholder": "Thêm một cái tên..."
+      },
+      "lessons_learned": {
+        "title": "Bài học rút ra",
+        "placeholder": "Những ghi chú đáng giữ lại cho chặng đường phía trước..."
+      }
+    },
+    "letter": {
+      "title": "Thư gửi bản thân của quá khứ",
+      "salutation": "Gửi bản thân của năm ấy,",
+      "placeholder": "Viết thật chậm cho phiên bản của cậu đã đi qua suốt một năm dài..."
+    },
+    "photos": {
+      "title": "Những bức ảnh của năm",
+      "subtitle": "Chọn những tấm ảnh yêu thích từ Hộp kỷ niệm hoặc tải thêm ảnh mới.",
+      "pickFromMemories": "Chọn từ Hộp kỷ niệm",
+      "uploadPhoto": "Tải ảnh lên",
+      "empty": "Chưa có tấm ảnh nào được tuyển chọn cho năm này.",
+      "pickerTitle": "Chọn kỷ niệm yêu thích",
+      "pickerSubtitle": "Chọn những tấm ảnh từ Hộp kỷ niệm để đưa vào niên giám năm nay.",
+      "pickerDone": "Xong"
+    }
+  },
+  "export": {
+    "title": "Sao lưu dữ liệu",
+    "subtitle": "Kỷ niệm thuộc về riêng cậu. Tải bản sao lưu đầy đủ về máy bất cứ lúc nào.",
+    "summary": "{journals} trang nhật ký · {memories} kỷ niệm · {years} niên giám",
+    "jsonTitle": "Bản sao lưu JSON đầy đủ",
+    "jsonDesc": "Dữ liệu có cấu trúc gồm toàn bộ trang viết, thẻ, thời gian, địa điểm và niên giám.",
+    "jsonButton": "Tải tệp JSON",
+    "mdTitle": "Cuốn sách Markdown dễ đọc",
+    "mdDesc": "Bản tuyển tập định dạng gọn đẹp, thuận tiện để in ấn, lưu vào Obsidian hoặc đọc lại lâu dài.",
+    "mdButton": "Tải tệp Markdown",
+    "close": "Đóng"
+  }
+}

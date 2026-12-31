@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  --paper-cream: #FAF7F2;
+  --desk-surface: #F2ECE1;
+  --sage-accent: #8A9A86;
+  --sage-hover: #768772;
+  --sage-tint: #EBF0EA;
+  --deep-mocha: #4A3F35;
+  --warm-taupe: #8C7A6B;
+  --readable-taupe: #6E5E50;
+  --paper-border: #E2D9CE;
+  --polaroid-white: #FFFDF9;
+  color-scheme: light;
+  accent-color: #8A9A86;
+  scrollbar-color: #B8A99A #F2ECE1;
+  scrollbar-width: auto;
+}
+
+@theme inline {
+  --color-cream: var(--paper-cream);
+  --color-desk: var(--desk-surface);
+  --color-sage: var(--sage-accent);
+  --color-sage-hover: var(--sage-hover);
+  --color-sage-tint: var(--sage-tint);
+  --color-mocha: var(--deep-mocha);
+  --color-taupe: var(--warm-taupe);
+  --color-taupe-readable: var(--readable-taupe);
+  --color-border-warm: var(--paper-border);
+  --color-polaroid: var(--polaroid-white);
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+  --font-handwriting: var(--font-patrick-hand), cursive;
+}
+
+::selection {
+  background-color: #EBF0EA;
+  color: #4A3F35;
+}
+
+html,
+body {
+  background-color: var(--desk-surface);
+  color: var(--deep-mocha);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+}
+
+/* Subtle tactile paper grain overlay (non-interactive, compositor friendly) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Warm notebook sheet & card elevation */
+.shadow-notebook {
+  box-shadow:
+    0 1px 2px rgba(74, 63, 53, 0.04),
+    0 14px 36px -12px rgba(74, 63, 53, 0.11),
+    0 0 0 1px rgba(226, 217, 206, 0.85);
+}
+
+.shadow-paper {
+  box-shadow:
+    0 1px 2px rgba(74, 63, 53, 0.04),
+    0 8px 20px -8px rgba(74, 63, 53, 0.09);
+}
+
+.shadow-polaroid {
+  box-shadow:
+    0 2px 6px rgba(74, 63, 53, 0.07),
+    0 14px 28px -10px rgba(74, 63, 53, 0.16);
+}
+
+/* Semi-transparent CSS washi tape strips */
+.washi-tape {
+  position: absolute;
+  height: 22px;
+  width: 74px;
+  background: linear-gradient(
+    135deg,
+    rgba(235, 240, 234, 0.88) 0%,
+    rgba(218, 227, 216, 0.78) 50%,
+    rgba(235, 240, 234, 0.86) 100%
+  );
+  border-left: 1px dashed rgba(138, 154, 134, 0.35);
+  border-right: 1px dashed rgba(138, 154, 134, 0.35);
+  box-shadow: 0 1px 2px rgba(74, 63, 53, 0.08);
+  backdrop-filter: blur(1px);
+  pointer-events: none;
+}
+
+.washi-tape-warm {
+  background: linear-gradient(
+    135deg,
+    rgba(236, 224, 206, 0.86) 0%,
+    rgba(226, 211, 190, 0.74) 50%,
+    rgba(236, 224, 206, 0.84) 100%
+  );
+  border-left: 1px dashed rgba(140, 122, 107, 0.32);
+  border-right: 1px dashed rgba(140, 122, 107, 0.32);
+}
+
+/* Lined notepad card for Lessons Learned */
+.lined-notepad {
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(226, 217, 206, 0.65) 31px,
+    rgba(226, 217, 206, 0.65) 32px
+  );
+  background-position: 0 8px;
+  line-height: 32px;
+}
+
+/* Native <dialog> modal scroll containment & backdrop (Modern Web Guidance) */
+@layer base {
+  dialog:modal {
+    overscroll-behavior: contain;
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-height: calc(100dvh - 2rem);
+    overflow: visible;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(54, 45, 38, 0.48);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes dialog-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 3D Polaroid Flip helpers */
+.flip-perspective {
+  perspective: 1400px;
+}
+
+.flip-card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner {
+    transition-duration: 0.15s;
+  }
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Form validation only after user interaction */
+input:not([type="range"]):user-invalid,
+textarea:user-invalid {
+  border-color: #B86B5A;
+}
+
+/* Auto-growing textareas with graceful fallback */
+.textarea-auto {
+  field-sizing: content;
+  resize: vertical;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--sage-accent);
+  outline-offset: 2px;
+}

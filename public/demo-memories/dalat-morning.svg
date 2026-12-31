@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7D7C1"/>
+      <stop offset="48%" stop-color="#F3E5CE"/>
+      <stop offset="100%" stop-color="#FAF2E4"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="68%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#FFF9EC" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F2D0A4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F2D0A4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FAF7F2" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0.25"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+      <feBlend in2="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#sky)"/>
+  <rect width="800" height="800" fill="url(#sun)"/>
+  <circle cx="545" cy="255" r="56" fill="#FFF8E8" opacity="0.88"/>
+  <!-- Far misty ridge -->
+  <path d="M0 440 Q180 350 380 410 T800 390 L800 800 L0 800 Z" fill="#B5BFA9" opacity="0.62"/>
+  <!-- Mid pine hills -->
+  <path d="M0 510 Q210 430 440 495 T800 470 L800 800 L0 800 Z" fill="#8A9A86" opacity="0.78"/>
+  <!-- Pine silhouettes -->
+  <g fill="#5F6E5B" opacity="0.85">
+    <polygon points="95,540 120,455 145,540"/>
+    <polygon points="130,555 162,438 194,555"/>
+    <polygon points="180,565 204,475 228,565"/>
+    <polygon points="560,550 588,452 616,550"/>
+    <polygon points="605,562 642,425 679,562"/>
+    <polygon points="668,555 696,465 724,555"/>
+  </g>
+  <!-- Morning fog veil -->
+  <rect y="390" width="800" height="220" fill="url(#mist)"/>
+  <!-- Wooden balcony foreground -->
+  <path d="M0 620 L800 620 L800 800 L0 800 Z" fill="#7D6957"/>
+  <rect x="0" y="612" width="800" height="14" fill="#9A836E"/>
+  <!-- Warm ceramic coffee cup -->
+  <g transform="translate(270,515)">
+    <path d="M22,-18 Q12,-46 28,-74 Q42,-98 28,-122" fill="none" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+    <path d="M52,-12 Q64,-42 48,-72 Q36,-96 54,-118" fill="none" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round" opacity="0.52"/>
+    <ellipse cx="44" cy="108" rx="64" ry="13" fill="#4A3F35" opacity="0.22"/>
+    <ellipse cx="44" cy="102" rx="54" ry="11" fill="#EFE7DA"/>
+    <path d="M8,22 L80,22 L73,94 Q71,106 44,106 Q17,106 15,94 Z" fill="#FAF7F2" stroke="#D8CCB9" stroke-width="2"/>
+    <path d="M78,38 Q106,38 106,62 Q106,84 74,84" fill="none" stroke="#FAF7F2" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="44" cy="22" rx="36" ry="9" fill="#6F513B"/>
+  </g>
+  <rect width="800" height="800" fill="#FAF7F2" opacity="0.06" filter="url(#grain)"/>
+</svg>

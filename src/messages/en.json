@@ -1,0 +1,235 @@
+{
+  "app": {
+    "name": "MY LITTLE ARCHIVE",
+    "tagline": "A quiet paper shelf for everyday life",
+    "previewBadge": "Preview Mode",
+    "previewNotice": "Exploring with soulful sample memories. Your edits stay saved locally in this browser.",
+    "resetDemo": "Reset sample data"
+  },
+  "nav": {
+    "home": "Home",
+    "homeTitle": "The Desk",
+    "homeMobile": "Home",
+    "journal": "01. My Journal",
+    "journalShort": "Journal",
+    "memories": "02. Memories",
+    "memoriesShort": "Memories",
+    "years": "03. My Years",
+    "yearsShort": "Years",
+    "export": "Export Archive",
+    "logout": "Sign Out",
+    "exitPreview": "Exit Preview",
+    "newAction": "+ New",
+    "language": "Language"
+  },
+  "auth": {
+    "welcome": "Welcome back to your quiet desk",
+    "subtitle": "Sign in to open your private diary, keepsake box, and annual yearbooks.",
+    "signInTab": "Sign In",
+    "signUpTab": "Create Archive",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "At least 6 characters",
+    "signInButton": "Open My Archive",
+    "signUpButton": "Begin My Archive",
+    "googleButton": "Continue with Google",
+    "orDivider": "or",
+    "previewTitle": "Experience it right away",
+    "previewDesc": "Explore a lived-in bilingual journal, Polaroid keepsake box, and 2024–2026 yearbooks before connecting Supabase.",
+    "previewCta": "Enter Preview Mode",
+    "supabaseNotConfigured": "Supabase environment keys are not configured yet. You can explore everything in Preview Mode, or add your keys to .env.local.",
+    "checkEmail": "Please check your inbox to confirm your email address, then sign in.",
+    "invalidCredentials": "Could not sign in. Please check your email and password.",
+    "privacyFooter": "Private by design · Row Level Security enabled"
+  },
+  "home": {
+    "greetingMorning": "Good morning",
+    "greetingAfternoon": "Good afternoon",
+    "greetingEvening": "Good evening",
+    "deskSubtitle": "Take a slow breath. Nothing here is urgent.",
+    "promptLabel": "Today's Prompt",
+    "shufflePrompt": "Another prompt",
+    "writeReflection": "Write a reflection",
+    "recentPages": "Recent Pages",
+    "viewAllJournal": "Open journal",
+    "noRecentEntries": "Your notebook pages are waiting for their first quiet line.",
+    "yearShortcutLabel": "Annual Yearbook",
+    "yearShortcutTitle": "My Year",
+    "yearShortcutCta": "Open yearbook",
+    "featuredMemoryLabel": "Featured Memory",
+    "openMemoryHint": "Click to flip & read story",
+    "prompts": [
+      "What made you smile today?",
+      "What did you learn about yourself?",
+      "What is something you wish you could remember forever?",
+      "What was the most peaceful moment of your day?",
+      "A small detail from today that felt like a movie scene.",
+      "Who crossed your mind today, and what would you gently tell them?",
+      "What quiet sound, scent, or light stayed with you today?",
+      "What feels a little lighter now than it did a few months ago?",
+      "If today were a chapter in a book, what would you title it?"
+    ]
+  },
+  "journal": {
+    "title": "My Journal",
+    "subtitle": "Unrushed pages of ordinary days and quiet thoughts.",
+    "newEntry": "New Page",
+    "searchPlaceholder": "Search pages, memories, phrases...",
+    "allTags": "All",
+    "draftBadge": "Draft",
+    "emptyTitle": "No pages found here yet",
+    "emptySubtitle": "Try clearing your filter, or open a fresh sheet of cream paper.",
+    "openFreshPage": "Start a new page",
+    "editor": {
+      "backToJournal": "Back to My Journal",
+      "dateLabel": "Date",
+      "titlePlaceholder": "Give this page a gentle title...",
+      "bodyPlaceholder": "Write freely, as if talking to an old friend...",
+      "tagsLabel": "Tags",
+      "addCustomTagPlaceholder": "Add custom tag...",
+      "addTag": "Add",
+      "addMedia": "Attach photo or video",
+      "uploadingMedia": "Uploading...",
+      "mediaHint": "Images & short videos",
+      "promptUsed": "Prompt",
+      "saving": "Saving draft...",
+      "saved": "Saved to your private archive",
+      "unsaved": "Unsaved edits",
+      "publish": "Publish Page",
+      "update": "Update Page",
+      "saveDraft": "Save as Draft",
+      "delete": "Delete Page",
+      "deleteConfirmTitle": "Remove this journal page?",
+      "deleteConfirmDesc": "This page will be permanently removed from your private archive.",
+      "cancel": "Keep Page",
+      "confirmDelete": "Yes, delete",
+      "formatting": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "quote": "Quote",
+        "heading": "Subheading",
+        "list": "List",
+        "preview": "Preview",
+        "write": "Write"
+      }
+    },
+    "tags": {
+      "All": "All",
+      "Happiness": "Happiness",
+      "School": "School",
+      "Family": "Family",
+      "Travel": "Travel",
+      "Thoughts": "Thoughts"
+    }
+  },
+  "memories": {
+    "title": "Memories",
+    "subtitle": "A keepsake box of photographs and the stories written on their backs.",
+    "viewPolaroid": "Polaroid Grid",
+    "viewGallery": "Gallery",
+    "viewMap": "Map",
+    "comingSoon": "Phase 3",
+    "addMemory": "Add Memory",
+    "emptyTitle": "Your keepsake box is quiet",
+    "emptySubtitle": "Pin your first Polaroid with the people, place, and feeling behind the frame.",
+    "flipCard": "Flip Card",
+    "flipToFront": "View Photo",
+    "flipToBack": "Flip Card",
+    "storyLabel": "Story behind this moment",
+    "dateLabel": "Date",
+    "locationLabel": "Location",
+    "peopleLabel": "People",
+    "photosCount": "photos",
+    "featuredBadge": "Featured Memory",
+    "editMemory": "Edit",
+    "deleteMemory": "Delete",
+    "deleteConfirmTitle": "Remove this memory?",
+    "deleteConfirmDesc": "This Polaroid and its story will be removed from your keepsake box.",
+    "modal": {
+      "createTitle": "Add a Keepsake Memory",
+      "editTitle": "Edit Memory",
+      "photosLabel": "Photographs (you can select multiple)",
+      "uploadPhotos": "Choose photos",
+      "captionLabel": "Handwritten Caption",
+      "captionPlaceholder": "e.g., Late afternoon rain over the balcony",
+      "dateLabel": "Date",
+      "locationLabel": "Location (optional)",
+      "locationPlaceholder": "e.g., Da Lat, Vietnam",
+      "peopleLabel": "People",
+      "peoplePlaceholder": "Type a name and press Enter",
+      "storyLabel": "Story behind this moment",
+      "storyPlaceholder": "What did the air feel like? Why do you want to keep this moment?",
+      "featureToggle": "Pin as Featured Memory on Home Desk",
+      "save": "Save Memory",
+      "cancel": "Cancel"
+    }
+  },
+  "years": {
+    "title": "My Years",
+    "subtitle": "An annual yearbook for the chapters that shaped you.",
+    "chapterLabel": "Chapter",
+    "addYear": "Add Year",
+    "addYearModalTitle": "Begin a New Yearbook Chapter",
+    "addYearLabel": "Year",
+    "addYearSubmit": "Create Chapter",
+    "threeWordsTitle": "Year in Three Words",
+    "threeWordsHint": "Click any pill to edit",
+    "wordPlaceholder": "One word...",
+    "savedNotice": "Saved to your private archive",
+    "savingNotice": "Saving...",
+    "sections": {
+      "biggest_achievements": {
+        "title": "Biggest Achievements",
+        "placeholder": "Quiet milestones, proud leaps, or things you finished with heart..."
+      },
+      "best_memories": {
+        "title": "Best Memories",
+        "placeholder": "Sunsets, conversations, trips, or afternoons you still carry..."
+      },
+      "hardest_challenges": {
+        "title": "Hardest Challenges",
+        "placeholder": "Seasons that stretched you, and how you walked through them..."
+      },
+      "how_i_changed": {
+        "title": "How I Changed",
+        "placeholder": "New gentleness, clearer boundaries, or quiet ways you grew..."
+      },
+      "people_who_mattered": {
+        "title": "People Who Mattered",
+        "placeholder": "Add a name..."
+      },
+      "lessons_learned": {
+        "title": "Lessons Learned",
+        "placeholder": "Notes worth keeping for the years ahead..."
+      }
+    },
+    "letter": {
+      "title": "Letter to My Past Self",
+      "salutation": "Dear Past Me,",
+      "placeholder": "Write slowly to the version of yourself who lived through this year..."
+    },
+    "photos": {
+      "title": "Photos of the Year",
+      "subtitle": "Curate favorites from your Keepsake Box or upload fresh photographs.",
+      "pickFromMemories": "Pick from Memories",
+      "uploadPhoto": "Upload Photo",
+      "empty": "No curated photos for this chapter yet.",
+      "pickerTitle": "Choose Favorite Memories",
+      "pickerSubtitle": "Select photographs from your Keepsake Box to include in this yearbook.",
+      "pickerDone": "Done"
+    }
+  },
+  "export": {
+    "title": "Export Archive",
+    "subtitle": "Your memories belong to you. Download a full local backup anytime.",
+    "summary": "{journals} journal pages · {memories} memories · {years} yearbooks",
+    "jsonTitle": "Complete JSON Backup",
+    "jsonDesc": "Structured data including all entries, tags, timestamps, locations, and yearbook fields.",
+    "jsonButton": "Download JSON",
+    "mdTitle": "Readable Markdown Book",
+    "mdDesc": "A warm, human-readable anthology formatted for printing, Obsidian, or long-term reading.",
+    "mdButton": "Download Markdown",
+    "close": "Close"
+  }
+}

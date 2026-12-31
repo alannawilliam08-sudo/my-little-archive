@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9A682"/>
+      <stop offset="42%" stop-color="#ECC6A0"/>
+      <stop offset="72%" stop-color="#F6DFC2"/>
+      <stop offset="100%" stop-color="#EDE3D4"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8B2A5"/>
+      <stop offset="100%" stop-color="#849283"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#sunset)"/>
+  <!-- Low golden sun -->
+  <circle cx="400" cy="395" r="88" fill="#FFF4DE" opacity="0.9"/>
+  <circle cx="400" cy="395" r="140" fill="#FFE6BD" opacity="0.28"/>
+  <!-- Soft clouds -->
+  <ellipse cx="200" cy="215" rx="125" ry="22" fill="#FFF6EA" opacity="0.45"/>
+  <ellipse cx="595" cy="185" rx="145" ry="20" fill="#FFF6EA" opacity="0.42"/>
+  <!-- Calm sea horizon -->
+  <rect x="0" y="455" width="800" height="145" fill="url(#sea)"/>
+  <!-- Sun shimmer on water -->
+  <g fill="#FFF2D6" opacity="0.58">
+    <rect x="335" y="472" width="130" height="6" rx="3"/>
+    <rect x="355" y="492" width="92" height="5" rx="2.5"/>
+    <rect x="368" y="512" width="64" height="4" rx="2"/>
+    <rect x="378" y="532" width="44" height="4" rx="2"/>
+  </g>
+  <!-- Coastal promenade -->
+  <rect x="0" y="592" width="800" height="208" fill="#C9B7A2"/>
+  <rect x="0" y="586" width="800" height="12" fill="#B29F89"/>
+  <!-- Vintage bicycle silhouette -->
+  <g transform="translate(260,485)" fill="none" stroke="#4A3F35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="58" cy="136" r="46"/>
+    <circle cx="222" cy="136" r="46"/>
+    <path d="M58,136 L124,136 L176,74 L98,74 Z"/>
+    <path d="M124,136 L98,74 L92,56"/>
+    <line x1="76" y1="56" x2="112" y2="56"/>
+    <path d="M222,136 L176,74 L170,46 L192,42"/>
+    <!-- Woven front basket -->
+    <rect x="192" y="52" width="38" height="30" rx="4" fill="#D5B895" stroke="#4A3F35" stroke-width="4"/>
+    <!-- Wildflowers in basket -->
+    <circle cx="204" cy="44" r="7" fill="#FAF7F2" stroke="none"/>
+    <circle cx="218" cy="42" r="6" fill="#E8B87D" stroke="none"/>
+    <circle cx="212" cy="36" r="5" fill="#8A9A86" stroke="none"/>
+  </g>
+</svg>
