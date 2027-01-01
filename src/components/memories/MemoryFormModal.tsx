@@ -1,11 +1,18 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ImagePlus, Loader2, Plus, Star, X } from "lucide-react";
+import { ImagePlus, Loader2, MapPin, Plus, Search, Star, X } from "lucide-react";
 import { ModalDialog } from "@/components/ui/ModalDialog";
 import { useArchive } from "@/lib/archive-store";
-import { useI18n } from "@/lib/i18n";
+import { useLanguage } from "@/context/LanguageContext";
 import type { MemoryItem, MemoryPhoto } from "@/types/archive";
+
+interface NominatimPlace {
+  place_id: number;
+  display_name: string;
+  lat: string;
+  lon: string;
+}
 
 function todayIso(): string {
   const now = new Date();
@@ -25,12 +32,19 @@ export function MemoryFormModal({
   onClose: () => void;
 }) {
   const { upsertMemory, uploadMediaFile } = useArchive();
-  const { t } = useI18n();
+  const { t } = useLanguage();
 
   const [caption, setCaption] = useState("");
   const [story, setStory] = useState("");
   const [memoryDate, setMemoryDate] = useState(todayIso());
   const [locationName, setLocationName] = useState("");
+  const [latitude, setLatitude] = useState<number | null>(null);
+  const [longitude, setLongitude] = useState<number | null>(null);
+  const [locationQuery, setLocationQuery] = useState("");
+  const [searchingLocation, setSearchingLocation] = useState(false);
+  const [locationResults, setLocationResults] = useState<NominatimPlace[]>([]);
+  const [locationNotFound, setLocationNotFound] = useState(false);
+
   const [people, setPeople] = useState<string[]>([]);
   const [personInput, setPersonInput] = useState("");
   const [photos, setPhotos] = useState<MemoryPhoto[]>([]);
@@ -47,6 +61,8 @@ export function MemoryFormModal({
       setStory(initialMemory.story);
       setMemoryDate(initialMemory.memory_date);
       setLocationName(initialMemory.location_name ?? "");
+      setLatitude(initialMemory.latitude);
+      setLongitude(initialMemory.longitude);
       setPeople(initialMemory.people);
       setPhotos(initialMemory.photos);
       setIsFeatured(initialMemory.is_featured);
@@ -55,11 +71,16 @@ export function MemoryFormModal({
       setStory("");
       setMemoryDate(todayIso());
       setLocationName("");
+      setLatitude(null);
+      setLongitude(null);
       setPeople([]);
       setPhotos([]);
       setIsFeatured(false);
     }
     setPersonInput("");
+    setLocationQuery("");
+    setLocationResults([]);
+    setLocationNotFound(false);
   }, [initialMemory, open]);
 
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -83,6 +104,50 @@ export function MemoryFormModal({
       setUploading(false);
       e.target.value = "";
     }
+  };
+
+  const handleSearchPlace = async () => {
+    const q = locationQuery.trim();
+    if (!q) return;
+
+    setSearchingLocation(true);
+    setLocationNotFound(false);
+    setLocationResults([]);
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&q=${encodeURIComponent(
+        q
+      )}`;
+      const res = await fetch(url, {
+        headers: {
+          Accept: "application/json",
+        },
+      });
+      if (!res.ok) throw new Error("Geocoding failed");
+      const data = (await res.json()) as NominatimPlace[];
+      if (Array.isArray(data) && data.length > 0) {
+        setLocationResults(data);
+      } else {
+        setLocationNotFound(true);
+      }
+    } catch {
+      setLocationNotFound(true);
+    } finally {
+      setSearchingLocation(false);
+    }
+  };
+
+  const handlePickPlace = (place: NominatimPlace) => {
+    const shortName = place.display_name
+      .split(",")
+      .slice(0, 2)
+      .map((s) => s.trim())
+      .join(", ");
+    setLocationName(shortName || place.display_name);
+    setLatitude(Number(place.lat));
+    setLongitude(Number(place.lon));
+    setLocationResults([]);
+    setLocationQuery("");
+    setLocationNotFound(false);
   };
 
   const addPerson = () => {
@@ -117,8 +182,8 @@ export function MemoryFormModal({
         photos: finalPhotos,
         people,
         location_name: locationName.trim() || null,
-        latitude: initialMemory?.latitude ?? null,
-        longitude: initialMemory?.longitude ?? null,
+        latitude,
+        longitude,
         is_featured: isFeatured,
         created_at: initialMemory?.created_at,
       });
@@ -216,7 +281,7 @@ export function MemoryFormModal({
           />
         </div>
 
-        {/* Date & Location */}
+        {/* Date & Location Name */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label
@@ -251,6 +316,89 @@ export function MemoryFormModal({
               className="w-full rounded-xl border border-border-warm bg-polaroid px-3 py-2 text-sm text-mocha placeholder:text-taupe/65 focus:border-sage focus:outline-none"
             />
           </div>
+        </div>
+
+        {/* Phase 3: Nominatim Location Search Picker */}
+        <div className="rounded-xl border border-border-warm/90 bg-desk/50 p-3 space-y-2">
+          <label
+            htmlFor="memory-location-search"
+            className="block text-[11px] font-medium text-taupe-readable"
+          >
+            {t.memories.map.searchLocationLabel}
+          </label>
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="w-3.5 h-3.5 text-taupe absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                id="memory-location-search"
+                type="text"
+                value={locationQuery}
+                onChange={(e) => setLocationQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    void handleSearchPlace();
+                  }
+                }}
+                placeholder={t.memories.map.searchLocationPlaceholder}
+                className="w-full rounded-lg border border-border-warm bg-polaroid pl-8 pr-3 py-1.5 text-xs text-mocha placeholder:text-taupe/65 focus:border-sage focus:outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              disabled={searchingLocation}
+              onClick={handleSearchPlace}
+              className="rounded-lg bg-sage px-3 py-1.5 text-xs font-medium text-cream hover:bg-sage-hover disabled:opacity-60 transition-colors cursor-pointer shrink-0"
+            >
+              {searchingLocation
+                ? t.memories.map.searching
+                : t.memories.map.searchButton}
+            </button>
+          </div>
+
+          {locationResults.length > 0 && (
+            <ul className="rounded-lg border border-border-warm bg-polaroid divide-y divide-border-warm/70 max-h-36 overflow-y-auto">
+              {locationResults.map((place) => (
+                <li key={place.place_id}>
+                  <button
+                    type="button"
+                    onClick={() => handlePickPlace(place)}
+                    className="w-full text-left px-3 py-2 text-xs text-mocha hover:bg-sage-tint/70 flex items-start gap-2 cursor-pointer"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-sage shrink-0 mt-0.5" />
+                    <span className="line-clamp-2">{place.display_name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {locationNotFound && (
+            <p className="text-[11px] text-taupe-readable">
+              {t.memories.map.noResults}
+            </p>
+          )}
+
+          {latitude !== null && longitude !== null && (
+            <div className="flex items-center justify-between gap-2 pt-0.5">
+              <span className="inline-flex items-center gap-1 rounded-full bg-sage-tint px-2.5 py-0.5 text-[11px] font-medium text-sage-hover">
+                <MapPin className="w-3 h-3" />
+                {t.memories.map.coordsSaved
+                  .replace("{lat}", latitude.toFixed(4))
+                  .replace("{lng}", longitude.toFixed(4))}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setLatitude(null);
+                  setLongitude(null);
+                }}
+                className="text-[11px] text-taupe-readable hover:text-mocha cursor-pointer"
+              >
+                {t.memories.map.clearCoords}
+              </button>
+            </div>
+          )}
         </div>
 
         {/* People Present */}

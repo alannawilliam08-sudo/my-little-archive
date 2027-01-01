@@ -260,3 +260,46 @@ textarea:user-invalid {
       rgba(247, 241, 231, 0.96) 100%
     );
 }
+
+
+/* Phase 3: Leaflet Memory Map Harmonization with Cream / Sage / Mocha Palette */
+.archive-leaflet-map .leaflet-tile-pane {
+  filter: sepia(0.28) saturate(0.62) contrast(0.92) brightness(1.04);
+}
+
+.archive-leaflet-map .leaflet-popup-content-wrapper {
+  background-color: #FFFDF9;
+  color: #4A3F35;
+  border: 1px solid #E2D9CE;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow:
+    0 4px 12px rgba(74, 63, 53, 0.12),
+    0 16px 28px -10px rgba(74, 63, 53, 0.22);
+}
+
+.archive-leaflet-map .leaflet-popup-content {
+  margin: 0;
+  width: 210px !important;
+}
+
+.archive-leaflet-map .leaflet-popup-tip {
+  background-color: #FFFDF9;
+  border-right: 1px solid #E2D9CE;
+  border-bottom: 1px solid #E2D9CE;
+}
+
+.archive-leaflet-map .leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #F2ECE1;
+}
+
+.archive-leaflet-map .leaflet-control-zoom a {
+  background-color: #FAF7F2 !important;
+  color: #4A3F35 !important;
+  border-color: #E2D9CE !important;
+}
+
+.archive-leaflet-map .leaflet-control-zoom a:hover {
+  background-color: #EBF0EA !important;
+}

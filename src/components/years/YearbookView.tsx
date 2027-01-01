@@ -21,6 +21,8 @@ import { useArchive } from "@/lib/archive-store";
 import { useI18n } from "@/lib/i18n";
 import { ModalDialog } from "@/components/ui/ModalDialog";
 import { MemoryFlipModal } from "@/components/memories/MemoryFlipModal";
+import { MusicOfYearSection } from "@/components/years/MusicOfYearSection";
+import { YearInReviewModal } from "@/components/years/YearInReviewModal";
 import type { MemoryItem, MemoryPhoto, YearEntry } from "@/types/archive";
 
 export function YearbookView({
@@ -73,6 +75,7 @@ export function YearbookView({
   const [addYearOpen, setAddYearOpen] = useState(false);
   const [newYearInput, setNewYearInput] = useState("2027");
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [inspectMemory, setInspectMemory] = useState<MemoryItem | null>(null);
 
@@ -242,21 +245,32 @@ export function YearbookView({
             </p>
           </div>
 
-          <div
-            aria-live="polite"
-            className="inline-flex items-center gap-1.5 text-xs text-taupe-readable"
-          >
-            {saveState === "saving" ? (
-              <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-sage" />
-                <span>{t.years.savingNotice}</span>
-              </>
-            ) : (
-              <>
-                <Check className="w-3.5 h-3.5 text-sage" />
-                <span>{t.years.savedNotice}</span>
-              </>
-            )}
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              aria-live="polite"
+              className="inline-flex items-center gap-1.5 text-xs text-taupe-readable"
+            >
+              {saveState === "saving" ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-sage" />
+                  <span>{t.years.savingNotice}</span>
+                </>
+              ) : (
+                <>
+                  <Check className="w-3.5 h-3.5 text-sage" />
+                  <span>{t.years.savedNotice}</span>
+                </>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setReviewOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-mocha px-4 py-2 text-xs font-semibold text-cream hover:bg-[#3A3129] transition-colors shadow-xs cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-sage-tint" />
+              {t.years.review.button}
+            </button>
           </div>
         </div>
 
@@ -661,7 +675,17 @@ export function YearbookView({
             </div>
           )}
         </section>
+
+        {/* 5. MUSIC OF MY YEAR (Phase 3 Soundtrack Block) */}
+        <MusicOfYearSection year={draft.year} />
       </div>
+
+      {/* Phase 3: Year in Review Interactive Editorial Booklet */}
+      <YearInReviewModal
+        open={reviewOpen}
+        yearEntry={draft}
+        onClose={() => setReviewOpen(false)}
+      />
 
       {/* Add Year Modal */}
       <ModalDialog

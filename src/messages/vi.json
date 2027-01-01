@@ -68,6 +68,25 @@
     "yearShortcutCta": "Mở niên giám",
     "featuredMemoryLabel": "Khoảnh khắc lưu giữ",
     "openMemoryHint": "Nhấn để lật mặt sau",
+    "onThisDay": {
+      "title": "Ngày này năm xưa",
+      "subtitle": "Những dư âm dịu dàng từ chính ngày hôm nay của các năm trước.",
+      "yearAgoSingular": "1 năm trước",
+      "yearsAgoPlural": "{n} năm trước",
+      "journalBadge": "Trang nhật ký",
+      "memoryBadge": "Kỷ niệm",
+      "emptyTitle": "Trang lịch hôm nay đang chờ dư âm đầu tiên",
+      "emptyDesc": "Chưa có trang viết hay kỷ niệm nào vào ngày này các năm trước. Hãy viết vài dòng hôm nay để gieo một ký ức ấm áp cho năm sau nhé.",
+      "plantCta": "Gieo một kỷ niệm cho năm sau"
+    },
+    "randomMemory": {
+      "title": "Kỷ niệm ngẫu nhiên",
+      "shuffle": "Mở kỷ niệm khác",
+      "journalBadge": "Từ Nhật ký cá nhân",
+      "memoryBadge": "Từ Hộp kỷ niệm",
+      "openJournal": "Đọc trang viết này",
+      "openMemory": "Lật tấm ảnh"
+    },
     "prompts": [
       "Hôm nay điều gì đã khiến cậu mỉm cười?",
       "Cậu vừa khám phá ra điều gì mới về chính mình?",
@@ -137,8 +156,21 @@
     "subtitle": "Nơi cất giữ những tấm ảnh Polaroid cùng câu chuyện viết ở mặt sau.",
     "viewPolaroid": "Lưới Polaroid",
     "viewGallery": "Thư viện",
-    "viewMap": "Bản đồ",
+    "viewMap": "Bản đồ kỷ niệm",
     "comingSoon": "Giai đoạn 3",
+    "map": {
+      "subtitle": "{count} kỷ niệm đã được ghim trên bản đồ của cậu",
+      "emptyTitle": "Chưa có địa điểm nào được ghim",
+      "emptyDesc": "Hãy thêm địa điểm cho một kỷ niệm bất kỳ để thấy những bước chân dịu dàng hiện lên trên bản đồ.",
+      "openStory": "Lật & Đọc câu chuyện",
+      "searchLocationLabel": "Tìm kiếm địa điểm (tự lưu tọa độ lên bản đồ)",
+      "searchLocationPlaceholder": "VD: Đà Lạt, Hội An, Tokyo...",
+      "searchButton": "Tìm",
+      "searching": "Đang tìm...",
+      "noResults": "Không tìm thấy tọa độ phù hợp. Cậu vẫn có thể tự nhập tên địa điểm bên dưới.",
+      "coordsSaved": "Đã ghim tại {lat}, {lng}",
+      "clearCoords": "Gỡ ghim"
+    },
     "addMemory": "Thêm kỷ niệm",
     "emptyTitle": "Hộp kỷ niệm vẫn đang trống",
     "emptySubtitle": "Ghim tấm Polaroid đầu tiên cùng người đồng hành, địa điểm và cảm xúc lúc ấy.",
@@ -227,14 +259,61 @@
       "pickerTitle": "Chọn kỷ niệm yêu thích",
       "pickerSubtitle": "Chọn những tấm ảnh từ Hộp kỷ niệm để đưa vào niên giám năm nay.",
       "pickerDone": "Xong"
+    },
+    "music": {
+      "title": "Giai điệu của năm",
+      "subtitle": "Lưu lại 3–5 bản nhạc đã gắn liền với bầu không khí của năm này.",
+      "addSong": "Thêm bài hát",
+      "empty": "Chưa có bài hát nào trong đĩa nhạc của năm này.",
+      "listenLink": "Nghe nhạc",
+      "togglePlayer": "Nghe thử",
+      "hidePlayer": "Thu gọn",
+      "removeSong": "Gỡ bài hát",
+      "modal": {
+        "title": "Thêm bài hát cho năm {year}",
+        "songTitleLabel": "Tên bài hát",
+        "songTitlePlaceholder": "VD: Tháng Tư Là Lời Nói Dối Của Em",
+        "artistLabel": "Nghệ sĩ",
+        "artistPlaceholder": "VD: Hà Anh Tuấn",
+        "noteLabel": "Vì sao giai điệu này đáng nhớ (không bắt buộc)",
+        "notePlaceholder": "Bản nhạc nghe đi nghe lại suốt những chuyến xe chiều mưa...",
+        "mediaUrlLabel": "Liên kết Spotify hoặc YouTube (không bắt buộc)",
+        "mediaUrlPlaceholder": "https://open.spotify.com/track/... hoặc https://youtu.be/...",
+        "save": "Lưu vào đĩa nhạc",
+        "cancel": "Hủy"
+      }
+    },
+    "review": {
+      "button": "Xem tổng kết năm",
+      "modalTitle": "{year} — Dấu Mốc Một Năm",
+      "chapterProgress": "Trang {current} / {total}",
+      "prev": "Trang trước",
+      "next": "Trang tiếp",
+      "done": "Khép cuốn tổng kết",
+      "coverSubtitle": "Một cuốn sổ nhỏ tổng hợp lại những điều dịu dàng cậu đã chọn lưu giữ trong năm {year}.",
+      "pagesKept": "Trang nhật ký đã viết",
+      "memoriesKept": "Kỷ niệm đã lưu giữ",
+      "songsKept": "Giai điệu của năm",
+      "themesHeading": "Những chủ đề & Nơi chốn đi qua",
+      "topTagsLabel": "Những cảm xúc ghé thăm nhiều nhất",
+      "topPlacesLabel": "Những nơi lưu dấu bước chân",
+      "noTags": "Chưa có trang nhật ký gắn thẻ trong năm này.",
+      "noPlaces": "Chưa có địa điểm nào được lưu trong năm này.",
+      "excerptHeading": "Một đoạn trích đáng nhớ",
+      "fromPage": "Trích từ “{title}”",
+      "noExcerpt": "Hãy viết một trang nhật ký trong năm {year} để thấy đoạn trích nổi bật tại đây.",
+      "soundtrackLabel": "Giai điệu của năm {year}",
+      "collageHeading": "Những khung hình mang theo",
+      "noPhotos": "Hãy chọn ảnh từ Hộp kỷ niệm để hoàn thiện trang ảnh của năm.",
+      "closingLine": "Cảm ơn cậu vì đã kịp dừng lại và trân trọng vẻ đẹp tĩnh lặng của năm {year}."
     }
   },
   "export": {
     "title": "Sao lưu dữ liệu",
     "subtitle": "Kỷ niệm thuộc về riêng cậu. Tải bản sao lưu đầy đủ về máy bất cứ lúc nào.",
-    "summary": "{journals} trang nhật ký · {memories} kỷ niệm · {years} niên giám · {vision} ước mơ · {letters} bức thư · {about} phiên bản bản thân",
+    "summary": "{journals} trang nhật ký · {memories} kỷ niệm · {years} niên giám · {vision} ước mơ · {letters} bức thư · {about} phiên bản bản thân · {songs} bài hát · {favorites} góc yêu thích · {bucket} trải nghiệm",
     "jsonTitle": "Bản sao lưu JSON đầy đủ",
-    "jsonDesc": "Dữ liệu có cấu trúc gồm nhật ký, kỷ niệm, niên giám, bảng ước mơ, thư gửi bản thân (thư niêm phong vẫn được bảo mật) và các phiên bản hiểu mình.",
+    "jsonDesc": "Dữ liệu có cấu trúc gồm nhật ký, kỷ niệm, niên giám, bảng ước mơ, thư gửi bản thân (thư niêm phong vẫn bảo mật), phiên bản hiểu mình, giai điệu của năm, góc yêu thích và danh sách trải nghiệm.",
     "jsonButton": "Tải tệp JSON",
     "mdTitle": "Cuốn sách Markdown dễ đọc",
     "mdDesc": "Bản tuyển tập định dạng gọn đẹp, thuận tiện để in ấn, lưu vào Obsidian hoặc đọc lại lâu dài.",
@@ -290,6 +369,39 @@
       "notePlaceholder": "Khi ấy cậu đang ở đâu, và điều đó đã diễn ra thế nào?",
       "confirm": "Đóng dấu mực xanh",
       "cancel": "Hủy"
+    },
+    "tabs": {
+      "annualBoard": "Bảng ước mơ theo năm",
+      "bucketList": "Những điều muốn trải nghiệm"
+    },
+    "bucketList": {
+      "title": "Những điều muốn trải nghiệm",
+      "subtitle": "Những trải nghiệm đẹp không giới hạn thời gian—không áp lực, không hạn chót.",
+      "addExperience": "Thêm trải nghiệm",
+      "experiencedStamp": "ĐÃ TRẢI NGHIỆM",
+      "markExperienced": "Đánh dấu Đã trải nghiệm",
+      "undoExperienced": "Chuyển lại đang mong chờ",
+      "completedCount": "{done} / {total} đã trải nghiệm",
+      "emptyTitle": "Danh sách trải nghiệm vẫn còn rộng mở",
+      "emptySubtitle": "Hãy ghi lại những miền đất muốn ghé, kỹ năng muốn thử hay khoảnh khắc cậu mong được sống qua một lần.",
+      "modal": {
+        "title": "Thêm một trải nghiệm muốn thử",
+        "titleLabel": "Trải nghiệm",
+        "titlePlaceholder": "VD: Ngắm hoa đăng trôi trên sông Hoài vào một tối ở Hội An",
+        "categoryLabel": "Nhóm nhẹ nhàng (không bắt buộc)",
+        "categoryPlaceholder": "VD: Chuyến đi, Sống chậm, Thủ công, Thiên nhiên",
+        "save": "Lưu vào danh sách",
+        "cancel": "Hủy"
+      },
+      "completeModal": {
+        "title": "Đánh dấu Đã trải nghiệm",
+        "subtitle": "Lưu lại ngày tháng và đôi dòng cảm xúc khi cậu thực hiện điều này.",
+        "dateLabel": "Ngày trải nghiệm",
+        "noteLabel": "Ghi chú kỷ niệm (không bắt buộc)",
+        "notePlaceholder": "Điều gì đọng lại sâu sắc nhất trong khoảnh khắc đó?",
+        "confirm": "Đóng dấu ĐÃ TRẢI NGHIỆM",
+        "cancel": "Hủy"
+      }
     }
   },
   "letters": {
@@ -385,6 +497,32 @@
       "yearLabel": "Năm lưu phiên bản",
       "confirm": "Lưu phiên bản",
       "cancel": "Hủy"
+    },
+    "favorites": {
+      "title": "Góc yêu thích",
+      "subtitle": "Những cuốn sách, bộ phim và câu nói âm thầm ở lại cùng cậu—không chấm điểm sao, chỉ lưu lại cảm xúc.",
+      "addItem": "Thêm vào kệ",
+      "categories": {
+        "book": "Sách",
+        "movie": "Phim",
+        "quote": "Câu nói tâm đắc"
+      },
+      "empty": "Kệ nhỏ này vẫn đang chờ món đầu tiên.",
+      "remove": "Gỡ khỏi kệ",
+      "modal": {
+        "title": "Đặt lên Góc yêu thích",
+        "categoryLabel": "Phân loại",
+        "bookTitleLabel": "Tên cuốn sách",
+        "movieTitleLabel": "Tên bộ phim",
+        "quoteTitleLabel": "Câu nói tâm đắc",
+        "creatorLabelBook": "Tác giả",
+        "creatorLabelMovie": "Đạo diễn / Nhà sản xuất",
+        "creatorLabelQuote": "Người viết hoặc nguồn trích dẫn (không bắt buộc)",
+        "noteLabel": "Cảm xúc đọng lại (không bắt buộc)",
+        "notePlaceholder": "Một suy nghĩ nhỏ hay kỷ niệm gắn với tác phẩm này...",
+        "save": "Đặt lên kệ",
+        "cancel": "Hủy"
+      }
     }
   }
 }

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A4548"/>
+      <stop offset="52%" stop-color="#766863"/>
+      <stop offset="100%" stop-color="#B99C82"/>
+    </linearGradient>
+    <linearGradient id="riverWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#605A58"/>
+      <stop offset="100%" stop-color="#3E3835"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF3CE" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#EBB46B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#EBB46B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#duskSky)"/>
+  <!-- Old town yellow tiled roofs -->
+  <path d="M0 360 L190 315 L360 355 L540 310 L800 350 L800 500 L0 500 Z" fill="#C9A86A" opacity="0.88"/>
+  <path d="M0 345 L190 296 L360 340 L540 292 L800 336 L800 360 L540 320 L360 364 L190 322 L0 366 Z" fill="#5D483A"/>
+  <!-- Warm lit windows -->
+  <g fill="#F8DCA0" opacity="0.82">
+    <rect x="75" y="388" width="44" height="58" rx="3"/>
+    <rect x="242" y="384" width="44" height="58" rx="3"/>
+    <rect x="468" y="378" width="48" height="62" rx="3"/>
+    <rect x="646" y="386" width="46" height="58" rx="3"/>
+  </g>
+  <!-- Hoai River -->
+  <rect x="0" y="495" width="800" height="305" fill="url(#riverWater)"/>
+  <!-- Hanging string across the lane -->
+  <path d="M0 165 Q240 255 460 225 T800 180" fill="none" stroke="#3D332C" stroke-width="3"/>
+  <!-- Glowing silk lanterns -->
+  <g>
+    <circle cx="170" cy="245" r="72" fill="url(#lanternGlow)"/>
+    <ellipse cx="170" cy="245" rx="28" ry="34" fill="#D98354" stroke="#F6DFB7" stroke-width="2"/>
+    <rect x="160" y="208" width="20" height="6" rx="2" fill="#4A3F35"/>
+    <line x1="170" y1="279" x2="170" y2="300" stroke="#E8B973" stroke-width="2.5"/>
+
+    <circle cx="345" cy="265" r="80" fill="url(#lanternGlow)"/>
+    <ellipse cx="345" cy="265" rx="32" ry="36" fill="#E8B86A" stroke="#FFF4D6" stroke-width="2"/>
+    <rect x="334" y="226" width="22" height="6" rx="2" fill="#4A3F35"/>
+    <line x1="345" y1="301" x2="345" y2="324" stroke="#D98354" stroke-width="2.5"/>
+
+    <circle cx="520" cy="238" r="76" fill="url(#lanternGlow)"/>
+    <ellipse cx="520" cy="238" rx="29" ry="35" fill="#8A9A86" stroke="#EBF0EA" stroke-width="2"/>
+    <rect x="510" y="200" width="20" height="6" rx="2" fill="#4A3F35"/>
+    <line x1="520" y1="273" x2="520" y2="294" stroke="#E8B86A" stroke-width="2.5"/>
+
+    <circle cx="670" cy="222" r="70" fill="url(#lanternGlow)"/>
+    <ellipse cx="670" cy="222" rx="26" ry="32" fill="#C96B59" stroke="#F7DFCA" stroke-width="2"/>
+    <rect x="660" y="187" width="20" height="6" rx="2" fill="#4A3F35"/>
+    <line x1="670" y1="254" x2="670" y2="274" stroke="#E8B86A" stroke-width="2.5"/>
+  </g>
+  <!-- Wooden sampan silhouette & floating paper flower lanterns -->
+  <path d="M220 622 Q345 654 475 620 L452 646 Q345 668 242 646 Z" fill="#2E2622"/>
+  <g fill="#FFE4A8" opacity="0.86">
+    <circle cx="155" cy="605" r="7"/>
+    <circle cx="545" cy="665" r="8"/>
+    <circle cx="635" cy="595" r="6"/>
+    <circle cx="290" cy="705" r="7"/>
+  </g>
+  <!-- Soft water reflections -->
+  <g fill="#F4CC86" opacity="0.34">
+    <rect x="148" y="535" width="44" height="5" rx="2.5"/>
+    <rect x="318" y="552" width="56" height="6" rx="3"/>
+    <rect x="498" y="540" width="44" height="5" rx="2.5"/>
+    <rect x="648" y="532" width="42" height="5" rx="2.5"/>
+  </g>
+</svg>

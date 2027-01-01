@@ -68,6 +68,25 @@
     "yearShortcutCta": "Open yearbook",
     "featuredMemoryLabel": "Featured Memory",
     "openMemoryHint": "Click to flip & read story",
+    "onThisDay": {
+      "title": "On This Day",
+      "subtitle": "Echoes from the same calendar day in past years.",
+      "yearAgoSingular": "1 year ago",
+      "yearsAgoPlural": "{n} years ago",
+      "journalBadge": "Journal Page",
+      "memoryBadge": "Memory",
+      "emptyTitle": "A quiet calendar page—waiting for its first echo",
+      "emptyDesc": "No entries from this day in earlier years yet. Write a few lines today to plant a warm memory for next year.",
+      "plantCta": "Plant a memory for next year"
+    },
+    "randomMemory": {
+      "title": "Random Memory",
+      "shuffle": "Shuffle Memory",
+      "journalBadge": "From My Journal",
+      "memoryBadge": "From Keepsake Box",
+      "openJournal": "Read this page",
+      "openMemory": "Flip Polaroid"
+    },
     "prompts": [
       "What made you smile today?",
       "What did you learn about yourself?",
@@ -137,8 +156,21 @@
     "subtitle": "A keepsake box of photographs and the stories written on their backs.",
     "viewPolaroid": "Polaroid Grid",
     "viewGallery": "Gallery",
-    "viewMap": "Map",
+    "viewMap": "Memory Map",
     "comingSoon": "Phase 3",
+    "map": {
+      "subtitle": "{count} memories pinned across your world",
+      "emptyTitle": "No mapped places yet",
+      "emptyDesc": "Add a location to any memory to see your quiet travels unfold on the map.",
+      "openStory": "Flip & Read Story",
+      "searchLocationLabel": "Search a place (auto-fills coordinates)",
+      "searchLocationPlaceholder": "e.g., Đà Lạt, Hội An, Tokyo...",
+      "searchButton": "Find",
+      "searching": "Searching...",
+      "noResults": "No places found. You can still type any location name below.",
+      "coordsSaved": "Mapped at {lat}, {lng}",
+      "clearCoords": "Clear pin"
+    },
     "addMemory": "Add Memory",
     "emptyTitle": "Your keepsake box is quiet",
     "emptySubtitle": "Pin your first Polaroid with the people, place, and feeling behind the frame.",
@@ -227,14 +259,61 @@
       "pickerTitle": "Choose Favorite Memories",
       "pickerSubtitle": "Select photographs from your Keepsake Box to include in this yearbook.",
       "pickerDone": "Done"
+    },
+    "music": {
+      "title": "Music of My Year",
+      "subtitle": "Save 3–5 melodies that defined the atmosphere of this chapter.",
+      "addSong": "Add Song",
+      "empty": "No songs pinned to this year's soundtrack yet.",
+      "listenLink": "Listen",
+      "togglePlayer": "Preview",
+      "hidePlayer": "Hide player",
+      "removeSong": "Remove song",
+      "modal": {
+        "title": "Add a Song to {year}",
+        "songTitleLabel": "Song Title",
+        "songTitlePlaceholder": "e.g., Tháng Tư Là Lời Nói Dối Của Em",
+        "artistLabel": "Artist",
+        "artistPlaceholder": "e.g., Hà Anh Tuấn",
+        "noteLabel": "Why this song mattered (optional)",
+        "notePlaceholder": "Played on repeat during rainy bus rides home...",
+        "mediaUrlLabel": "Spotify or YouTube link (optional)",
+        "mediaUrlPlaceholder": "https://open.spotify.com/track/... or https://youtu.be/...",
+        "save": "Save to Soundtrack",
+        "cancel": "Cancel"
+      }
+    },
+    "review": {
+      "button": "Generate Year in Review",
+      "modalTitle": "{year} — Year in Review",
+      "chapterProgress": "Chapter {current} of {total}",
+      "prev": "Previous",
+      "next": "Next Chapter",
+      "done": "Close Booklet",
+      "coverSubtitle": "A gentle recap of the moments you chose to keep in {year}.",
+      "pagesKept": "Journal Pages Written",
+      "memoriesKept": "Memories Preserved",
+      "songsKept": "Songs on the Soundtrack",
+      "themesHeading": "Recurring Themes & Visited Places",
+      "topTagsLabel": "Thoughts You Returned To",
+      "topPlacesLabel": "Places That Held Your Footsteps",
+      "noTags": "No tagged pages recorded in this year yet.",
+      "noPlaces": "No mapped places recorded in this year yet.",
+      "excerptHeading": "A Quiet Excerpt From Your Year",
+      "fromPage": "From “{title}”",
+      "noExcerpt": "Write a journal entry in {year} to see a highlighted passage here.",
+      "soundtrackLabel": "Soundtrack of {year}",
+      "collageHeading": "Frames You Carried Forward",
+      "noPhotos": "Curate photos from your Memories to complete this visual spread.",
+      "closingLine": "Thank you for noticing the quiet beauty of {year}."
     }
   },
   "export": {
     "title": "Export Archive",
     "subtitle": "Your memories belong to you. Download a full local backup anytime.",
-    "summary": "{journals} journal pages · {memories} memories · {years} yearbooks · {vision} visions · {letters} letters · {about} self-snapshots",
+    "summary": "{journals} journal pages · {memories} memories · {years} yearbooks · {vision} visions · {letters} letters · {about} self-snapshots · {songs} songs · {favorites} favorites · {bucket} bucket list",
     "jsonTitle": "Complete JSON Backup",
-    "jsonDesc": "Structured data including journals, memories, yearbooks, dream boards, letters (sealed letters stay redacted), and self-discovery snapshots.",
+    "jsonDesc": "Structured data including journals, memories, yearbooks, dream boards, letters (sealed letters stay redacted), self-discovery snapshots, soundtracks, favorites, and bucket list.",
     "jsonButton": "Download JSON",
     "mdTitle": "Readable Markdown Book",
     "mdDesc": "A warm, human-readable anthology formatted for printing, Obsidian, or long-term reading.",
@@ -290,6 +369,39 @@
       "notePlaceholder": "Where were you, and how did it feel when it happened?",
       "confirm": "Stamp REALIZED",
       "cancel": "Cancel"
+    },
+    "tabs": {
+      "annualBoard": "Annual Vision Board",
+      "bucketList": "Soft Bucket List"
+    },
+    "bucketList": {
+      "title": "Soft Bucket List",
+      "subtitle": "Timeless life experiences you want to savor—no rush, no expiration date.",
+      "addExperience": "Add Experience",
+      "experiencedStamp": "EXPERIENCED",
+      "markExperienced": "Mark as Experienced",
+      "undoExperienced": "Return to Dreaming",
+      "completedCount": "{done} of {total} experienced",
+      "emptyTitle": "Your timeless wish list is open",
+      "emptySubtitle": "Write down places to wander, skills to taste, or quiet moments you hope to live someday.",
+      "modal": {
+        "title": "Add a Life Experience",
+        "titleLabel": "Experience",
+        "titlePlaceholder": "e.g., Watch lanterns drift along the river in Hội An",
+        "categoryLabel": "Gentle category (optional)",
+        "categoryPlaceholder": "e.g., Travel, Slow Living, Craft, Nature",
+        "save": "Save to List",
+        "cancel": "Cancel"
+      },
+      "completeModal": {
+        "title": "Mark as Experienced",
+        "subtitle": "Record the date and a short memory of how it felt.",
+        "dateLabel": "Date experienced",
+        "noteLabel": "Short memory note (optional)",
+        "notePlaceholder": "What will you remember most about doing this?",
+        "confirm": "Stamp EXPERIENCED",
+        "cancel": "Cancel"
+      }
     }
   },
   "letters": {
@@ -385,6 +497,32 @@
       "yearLabel": "Snapshot Year",
       "confirm": "Save Snapshot",
       "cancel": "Cancel"
+    },
+    "favorites": {
+      "title": "Favorites Shelf",
+      "subtitle": "Books, films, and lines that quietly stayed with you—no star ratings, only how they felt.",
+      "addItem": "Add to Shelf",
+      "categories": {
+        "book": "Books",
+        "movie": "Movies & Shows",
+        "quote": "Favorite Quotes"
+      },
+      "empty": "Nothing placed on this shelf yet.",
+      "remove": "Remove",
+      "modal": {
+        "title": "Place on Your Favorites Shelf",
+        "categoryLabel": "Shelf",
+        "bookTitleLabel": "Book Title",
+        "movieTitleLabel": "Movie or Show Title",
+        "quoteTitleLabel": "Favorite Quote",
+        "creatorLabelBook": "Author",
+        "creatorLabelMovie": "Director / Creator",
+        "creatorLabelQuote": "Who said or wrote it (optional)",
+        "noteLabel": "How it made you feel (optional)",
+        "notePlaceholder": "A quiet thought or memory tied to this...",
+        "save": "Place on Shelf",
+        "cancel": "Cancel"
+      }
     }
   }
 }

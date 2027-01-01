@@ -1,11 +1,14 @@
 import {
   isLetterLocked,
   type AboutSnapshot,
+  type BucketListItem,
+  type FavoriteItem,
   type JournalEntry,
   type LetterItem,
   type MemoryItem,
   type VisionItem,
   type YearEntry,
+  type YearSong,
 } from "@/types/archive";
 
 export interface ArchiveExportBundle {
@@ -15,6 +18,9 @@ export interface ArchiveExportBundle {
   visionItems: VisionItem[];
   letters: LetterItem[];
   aboutSnapshots: AboutSnapshot[];
+  yearSongs: YearSong[];
+  favorites: FavoriteItem[];
+  bucketList: BucketListItem[];
 }
 
 export interface ArchiveExportPayload {
@@ -24,7 +30,9 @@ export interface ArchiveExportPayload {
   journals: JournalEntry[];
   memories: MemoryItem[];
   years: YearEntry[];
+  year_songs: YearSong[];
   vision_items: VisionItem[];
+  bucket_list: BucketListItem[];
   letters: Array<
     Omit<LetterItem, "content"> & {
       is_sealed: boolean;
@@ -32,6 +40,7 @@ export interface ArchiveExportPayload {
     }
   >;
   about_snapshots: AboutSnapshot[];
+  favorites: FavoriteItem[];
 }
 
 function triggerDownload(filename: string, content: string, mimeType: string) {
@@ -58,11 +67,13 @@ export function exportArchiveAsJson(bundle: ArchiveExportBundle) {
   const payload: ArchiveExportPayload = {
     archive: "MY LITTLE ARCHIVE",
     exportedAt: new Date().toISOString(),
-    version: "2.0",
+    version: "3.0",
     journals: bundle.journals,
     memories: bundle.memories,
     years: bundle.years,
+    year_songs: bundle.yearSongs,
     vision_items: bundle.visionItems,
+    bucket_list: bundle.bucketList,
     letters: bundle.letters.map((letter) => {
       const sealed = isLetterLocked(letter);
       return {
@@ -72,6 +83,7 @@ export function exportArchiveAsJson(bundle: ArchiveExportBundle) {
       };
     }),
     about_snapshots: bundle.aboutSnapshots,
+    favorites: bundle.favorites,
   };
   triggerDownload(
     `my-little-archive-${todayStamp()}.json`,
@@ -123,6 +135,9 @@ export function exportArchiveAsMarkdown(bundle: ArchiveExportBundle) {
     if (memory.location_name) {
       lines.push(`- **Location:** ${memory.location_name}`);
     }
+    if (memory.latitude !== null && memory.longitude !== null) {
+      lines.push(`- **Coordinates:** ${memory.latitude}, ${memory.longitude}`);
+    }
     if (memory.people.length > 0) {
       lines.push(`- **People:** ${memory.people.join(", ")}`);
     }
@@ -131,7 +146,7 @@ export function exportArchiveAsMarkdown(bundle: ArchiveExportBundle) {
     lines.push("");
   }
 
-  // 03. My Years
+  // 03. My Years & Music of My Year
   lines.push("---");
   lines.push("## 03. My Years");
   lines.push("");
@@ -179,9 +194,22 @@ export function exportArchiveAsMarkdown(bundle: ArchiveExportBundle) {
       lines.push(yr.letter_to_past_self);
       lines.push("");
     }
+
+    const songsForYear = bundle.yearSongs.filter((s) => s.year === yr.year);
+    if (songsForYear.length > 0) {
+      lines.push("#### Music of My Year");
+      for (const song of songsForYear) {
+        const link = song.media_url ? ` (${song.media_url})` : "";
+        lines.push(`- **${song.title}** — ${song.artist}${link}`);
+        if (song.note) {
+          lines.push(`  - ${song.note}`);
+        }
+      }
+      lines.push("");
+    }
   }
 
-  // 04. Dream Board
+  // 04. Dream Board & Soft Bucket List
   lines.push("---");
   lines.push("## 04. Dream Board");
   lines.push("");
@@ -195,12 +223,29 @@ export function exportArchiveAsMarkdown(bundle: ArchiveExportBundle) {
     for (const item of items) {
       const stamp = item.is_realized ? " **[REALIZED]**" : "";
       const heading = item.title ? `${item.title} — ` : "";
-      lines.push(`- **(${item.type})** ${heading}${item.content.replace(/\n/g, " ")}${stamp}`);
+      lines.push(
+        `- **(${item.type})** ${heading}${item.content.replace(/\n/g, " ")}${stamp}`
+      );
       if (item.deadline) {
         lines.push(`  - Target date: ${item.deadline}`);
       }
       if (item.is_realized && item.realized_note) {
         lines.push(`  - Reflection: ${item.realized_note}`);
+      }
+    }
+    lines.push("");
+  }
+
+  if (bundle.bucketList.length > 0) {
+    lines.push("### Soft Bucket List");
+    for (const item of bundle.bucketList) {
+      const mark = item.is_completed
+        ? ` **[EXPERIENCED${item.completed_date ? ` · ${item.completed_date}` : ""}]**`
+        : "";
+      const cat = item.category ? ` *(${item.category})*` : "";
+      lines.push(`- ${item.title}${cat}${mark}`);
+      if (item.memory_note) {
+        lines.push(`  - ${item.memory_note}`);
       }
     }
     lines.push("");
@@ -224,14 +269,16 @@ export function exportArchiveAsMarkdown(bundle: ArchiveExportBundle) {
     lines.push(`- **Unlock Date:** ${letter.unlock_date}`);
     lines.push("");
     if (sealed) {
-      lines.push(`> *[Sealed time-capsule letter — unlocks on ${letter.unlock_date}]*`);
+      lines.push(
+        `> *[Sealed time-capsule letter — unlocks on ${letter.unlock_date}]*`
+      );
     } else {
       lines.push((letter.content ?? "").trim());
     }
     lines.push("");
   }
 
-  // 06. About Me & Annual Snapshots
+  // 06. About Me & Favorites Shelf
   lines.push("---");
   lines.push("## 06. About Me");
   lines.push("");
@@ -243,9 +290,7 @@ export function exportArchiveAsMarkdown(bundle: ArchiveExportBundle) {
   });
   for (const snap of sortedSnapshots) {
     lines.push(
-      snap.year === null
-        ? "### Current Profile"
-        : `### ${snap.year} Snapshot`
+      snap.year === null ? "### Current Profile" : `### ${snap.year} Snapshot`
     );
     const fields: Array<[string, string]> = [
       ["Personality & Values", snap.personality_values],
@@ -261,6 +306,28 @@ export function exportArchiveAsMarkdown(bundle: ArchiveExportBundle) {
         lines.push(val.trim());
         lines.push("");
       }
+    }
+  }
+
+  if (bundle.favorites.length > 0) {
+    lines.push("### Favorites Shelf");
+    const categories: Array<[string, string]> = [
+      ["book", "Books"],
+      ["movie", "Movies & Shows"],
+      ["quote", "Favorite Quotes"],
+    ];
+    for (const [catKey, catLabel] of categories) {
+      const items = bundle.favorites.filter((f) => f.category === catKey);
+      if (items.length === 0) continue;
+      lines.push(`#### ${catLabel}`);
+      for (const item of items) {
+        const by = item.creator ? ` — ${item.creator}` : "";
+        lines.push(`- **${item.title}**${by}`);
+        if (item.note) {
+          lines.push(`  - ${item.note}`);
+        }
+      }
+      lines.push("");
     }
   }
 

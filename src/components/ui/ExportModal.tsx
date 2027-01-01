@@ -24,6 +24,9 @@ export function ExportModal({
     visionItems,
     letters,
     aboutSnapshots,
+    yearSongs,
+    favorites,
+    bucketList,
   } = useArchive();
   const { t } = useLanguage();
 
@@ -34,6 +37,9 @@ export function ExportModal({
     visionItems,
     letters,
     aboutSnapshots,
+    yearSongs,
+    favorites,
+    bucketList,
   };
 
   const summary = t.export.summary
@@ -42,7 +48,10 @@ export function ExportModal({
     .replace("{years}", String(years.length))
     .replace("{vision}", String(visionItems.length))
     .replace("{letters}", String(letters.length))
-    .replace("{about}", String(aboutSnapshots.length));
+    .replace("{about}", String(aboutSnapshots.length))
+    .replace("{songs}", String(yearSongs.length))
+    .replace("{favorites}", String(favorites.length))
+    .replace("{bucket}", String(bucketList.length));
 
   return (
     <ModalDialog
@@ -56,7 +65,7 @@ export function ExportModal({
           <p className="text-sm text-taupe-readable leading-relaxed">
             {t.export.subtitle}
           </p>
-          <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-sage-tint px-3 py-1.5 text-xs font-medium text-mocha">
+          <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-sage-tint px-3 py-1.5 text-xs font-medium text-mocha leading-relaxed">
             {summary}
           </p>
         </div>

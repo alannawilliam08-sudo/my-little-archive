@@ -1,10 +1,13 @@
 import type {
   AboutSnapshot,
+  BucketListItem,
+  FavoriteItem,
   JournalEntry,
   LetterItem,
   MemoryItem,
   VisionItem,
   YearEntry,
+  YearSong,
 } from "@/types/archive";
 
 export const SEED_JOURNALS: JournalEntry[] = [
@@ -86,6 +89,26 @@ export const SEED_JOURNALS: JournalEntry[] = [
     is_draft: false,
     created_at: "2026-10-08T17:15:00Z",
     updated_at: "2026-10-08T17:38:00Z",
+  },
+  {
+    id: "jrn-2026-01-01",
+    title: "First cup of jasmine tea on New Year's morning",
+    content:
+      "Opened the curtains to soft January sunlight and wrote down three quiet words for 2026: Growth, Stillness, Courage. No loud resolutions—just a promise to notice the ordinary mornings and call home more often.",
+    prompt: "What is something you wish you could remember forever?",
+    entry_date: "2026-01-01",
+    tags: ["Thoughts", "Happiness"],
+    media: [
+      {
+        id: "m-jrn-2026-nyd",
+        url: "/demo-memories/night-desk.svg",
+        type: "image",
+        caption: "Morning pages on January 1st",
+      },
+    ],
+    is_draft: false,
+    created_at: "2026-01-01T08:15:00Z",
+    updated_at: "2026-01-01T08:40:00Z",
   },
 ];
 
@@ -220,6 +243,27 @@ export const SEED_MEMORIES: MemoryItem[] = [
     is_featured: false,
     created_at: "2025-12-31T23:45:00Z",
     updated_at: "2025-12-31T23:45:00Z",
+  },
+  {
+    id: "mem-hoian-07",
+    caption: "Lantern glow & morning tea in Hội An",
+    story:
+      "Spent the very first day of 2025 wandering quiet yellow alleys in Hội An before the shops opened. The river smelled like rain and sweet cinnamon, and every lantern looked softer in the dawn mist.",
+    memory_date: "2025-01-01",
+    photos: [
+      {
+        id: "p-hoian-1",
+        url: "/demo-memories/hoian-lanterns.svg",
+        caption: "Warm silk lanterns glowing along Hoài River",
+      },
+    ],
+    people: ["Minh", "Tú"],
+    location_name: "Phố cổ Hội An, Quảng Nam",
+    latitude: 15.8801,
+    longitude: 108.338,
+    is_featured: false,
+    created_at: "2025-01-01T09:10:00Z",
+    updated_at: "2025-01-01T09:10:00Z",
   },
 ];
 
@@ -551,5 +595,168 @@ export const SEED_ABOUT_SNAPSHOTS: AboutSnapshot[] = [
     changing_perspectives:
       "Realized that outgrowing certain routines or circles doesn't erase the warmth of what they meant.",
     updated_at: "2025-12-31T22:00:00Z",
+  },
+];
+
+
+// -----------------------------------------------------------------------------
+// Phase 3: Memory Experience Seed Data (Songs, Favorites, Bucket List)
+// -----------------------------------------------------------------------------
+
+export const SEED_YEAR_SONGS: YearSong[] = [
+  {
+    id: "song-2026-01",
+    year: 2026,
+    title: "Tháng Tư Là Lời Nói Dối Của Em",
+    artist: "Hà Anh Tuấn",
+    note: "Played on repeat during our early morning bus ride up the pine hills of Đà Lạt.",
+    media_url: "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT",
+    created_at: "2026-04-12T08:00:00Z",
+  },
+  {
+    id: "song-2026-02",
+    year: 2026,
+    title: "Lạ Lùng",
+    artist: "Vũ.",
+    note: "The soundtrack of rainy June afternoons sitting by the open garden window.",
+    media_url: "https://www.youtube.com/watch?v=F5tS5m86bOI",
+    created_at: "2026-06-08T16:30:00Z",
+  },
+  {
+    id: "song-2026-03",
+    year: 2026,
+    title: "Merry-Go-Round of Life",
+    artist: "Joe Hisaishi",
+    note: "Kept me calm and grounded while writing my final capstone chapters.",
+    media_url: "https://www.youtube.com/watch?v=HMGetv40FkI",
+    created_at: "2026-11-10T21:00:00Z",
+  },
+  {
+    id: "song-2025-01",
+    year: 2025,
+    title: "Nàng Thơ",
+    artist: "Hoàng Dũng",
+    note: "Always reminds me of warm yellow streetlamps after late-night noodle bowls.",
+    media_url: "https://www.youtube.com/watch?v=Zzn9-ATB9aU",
+    created_at: "2025-09-14T20:00:00Z",
+  },
+  {
+    id: "song-2025-02",
+    year: 2025,
+    title: "Vienna",
+    artist: "Billy Joel",
+    note: "A gentle reminder whenever I felt tempted to rush my twenties.",
+    media_url: "https://www.youtube.com/watch?v=wccRif2DaGs",
+    created_at: "2025-11-20T19:00:00Z",
+  },
+  {
+    id: "song-2024-01",
+    year: 2024,
+    title: "Có Chàng Trai Viết Lên Cây",
+    artist: "Phan Mạnh Quỳnh",
+    note: "Listened through wired earbuds on my very first solo train trip.",
+    media_url: "https://www.youtube.com/watch?v=0VC6euBtKkk",
+    created_at: "2024-07-05T07:30:00Z",
+  },
+];
+
+export const SEED_FAVORITES: FavoriteItem[] = [
+  {
+    id: "fav-book-01",
+    category: "book",
+    title: "Tôi Thấy Hoa Vàng Trên Cỏ Xanh",
+    creator: "Nguyễn Nhật Ánh",
+    note: "Feels like stepping barefoot back into a slow childhood summer afternoon.",
+    created_at: "2026-05-10T10:00:00Z",
+  },
+  {
+    id: "fav-book-02",
+    category: "book",
+    title: "The Little Prince",
+    creator: "Antoine de Saint-Exupéry",
+    note: "Every time I reread it a few years later, a completely different sentence catches my heart.",
+    created_at: "2026-02-18T10:00:00Z",
+  },
+  {
+    id: "fav-movie-01",
+    category: "movie",
+    title: "Perfect Days",
+    creator: "Wim Wenders",
+    note: "Taught me how luminous ordinary routines, cassette tapes, and dappled tree shadows can be.",
+    created_at: "2026-08-21T20:00:00Z",
+  },
+  {
+    id: "fav-movie-02",
+    category: "movie",
+    title: "Kiki's Delivery Service",
+    creator: "Hayao Miyazaki",
+    note: "My comfort film whenever creative energy runs low—warm bread, sea wind, and gentle patience.",
+    created_at: "2025-11-12T20:00:00Z",
+  },
+  {
+    id: "fav-quote-01",
+    category: "quote",
+    title: "“How we spend our days is, of course, how we spend our lives.”",
+    creator: "Annie Dillard",
+    note: "The quiet reason this entire little archive exists.",
+    created_at: "2026-01-04T09:00:00Z",
+  },
+  {
+    id: "fav-quote-02",
+    category: "quote",
+    title: "“Bình yên không phải là không có giông bão, mà là lòng mình vẫn ấm giữa cơn mưa.”",
+    creator: "Sổ tay cá nhân",
+    note: "A line I jotted down on a rainy June afternoon and never forgot.",
+    created_at: "2026-06-05T16:00:00Z",
+  },
+];
+
+export const SEED_BUCKET_LIST: BucketListItem[] = [
+  {
+    id: "bkt-01",
+    title: "Take the Reunification Express train along Hải Vân Pass at sunrise",
+    category: "Travel",
+    is_completed: false,
+    completed_date: null,
+    memory_note: null,
+    created_at: "2026-03-01T09:00:00Z",
+  },
+  {
+    id: "bkt-02",
+    title: "Throw a handmade ceramic mug on a pottery wheel and drink morning coffee from it",
+    category: "Craft",
+    is_completed: false,
+    completed_date: null,
+    memory_note: null,
+    created_at: "2026-06-15T09:00:00Z",
+  },
+  {
+    id: "bkt-03",
+    title: "Watch autumn maple leaves fall in Kyoto with a roll of 35mm film",
+    category: "Travel",
+    is_completed: false,
+    completed_date: null,
+    memory_note: null,
+    created_at: "2026-09-20T09:00:00Z",
+  },
+  {
+    id: "bkt-04",
+    title: "Wander Hội An Old Town at dawn before the lanterns turn off",
+    category: "Slow Living",
+    is_completed: true,
+    completed_date: "2025-01-01",
+    memory_note:
+      "Walked down empty yellow alleys on New Year's morning with warm lotus tea—completely magical.",
+    created_at: "2024-11-01T09:00:00Z",
+  },
+  {
+    id: "bkt-05",
+    title: "Spend an entire weekend in the pine hills of Đà Lạt without checking social media",
+    category: "Nature",
+    is_completed: true,
+    completed_date: "2026-12-30",
+    memory_note:
+      "Heard actual wind in the pines at 6 AM with drip coffee on the wooden balcony.",
+    created_at: "2025-05-10T09:00:00Z",
   },
 ];

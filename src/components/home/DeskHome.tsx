@@ -13,6 +13,8 @@ import { useArchive } from "@/lib/archive-store";
 import { useI18n } from "@/lib/i18n";
 import { PolaroidCard } from "@/components/memories/PolaroidCard";
 import { MemoryFlipModal } from "@/components/memories/MemoryFlipModal";
+import { OnThisDayWidget } from "@/components/home/OnThisDayWidget";
+import { RandomMemoryCard } from "@/components/home/RandomMemoryCard";
 import type { MemoryItem } from "@/types/archive";
 
 function stripMarkdownPreview(text: string): string {
@@ -125,6 +127,15 @@ export function DeskHome() {
               {t.home.writeReflection}
             </Link>
           </section>
+
+          {/* Phase 3: On This Day Widget (Ngày này năm xưa) */}
+          {!loading && (
+            <OnThisDayWidget
+              journals={journals}
+              memories={memories}
+              onSelectMemory={setSelectedMemory}
+            />
+          )}
         </div>
 
         {/* BLOCK 2: Right Column on Desktop (My Year 2026 + Featured Polaroid), 2nd on Mobile */}
@@ -189,6 +200,17 @@ export function DeskHome() {
                   onClick={() => setSelectedMemory(featuredMemory)}
                 />
               </div>
+            </div>
+          )}
+
+          {/* Phase 3: Random Memory Polaroid Shuffle Card */}
+          {!loading && (
+            <div className="max-w-[310px] mx-auto lg:max-w-none">
+              <RandomMemoryCard
+                journals={journals}
+                memories={memories}
+                onSelectMemory={setSelectedMemory}
+              />
             </div>
           )}
         </aside>

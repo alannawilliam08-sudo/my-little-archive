@@ -16,6 +16,7 @@ import {
 import { useArchive } from "@/lib/archive-store";
 import { useLanguage } from "@/context/LanguageContext";
 import { ModalDialog } from "@/components/ui/ModalDialog";
+import { FavoritesShelf } from "@/components/about/FavoritesShelf";
 import type { AboutSnapshot } from "@/types/archive";
 
 type AboutFieldKey =
@@ -366,6 +367,9 @@ export function AboutMeView() {
           })}
         </div>
       )}
+
+      {/* Phase 3: Curated Favorites Shelf (Books, Movies & Shows, Quotes) */}
+      {!loading && <FavoritesShelf />}
 
       {/* Freeze Annual Snapshot Modal */}
       <ModalDialog

@@ -12,6 +12,8 @@ import {
   isLetterLocked,
   type AboutSnapshot,
   type ArchiveUser,
+  type BucketListItem,
+  type FavoriteItem,
   type JournalEntry,
   type LetterItem,
   type MediaAttachment,
@@ -19,14 +21,18 @@ import {
   type MemoryPhoto,
   type VisionItem,
   type YearEntry,
+  type YearSong,
 } from "@/types/archive";
 import {
   SEED_ABOUT_SNAPSHOTS,
+  SEED_BUCKET_LIST,
+  SEED_FAVORITES,
   SEED_JOURNALS,
   SEED_LETTERS,
   SEED_MEMORIES,
   SEED_VISION_ITEMS,
   SEED_YEARS,
+  SEED_YEAR_SONGS,
 } from "@/lib/seed-data";
 import { createClient } from "@/lib/supabase/client";
 import { PREVIEW_COOKIE_NAME } from "@/lib/supabase/config";
@@ -40,6 +46,9 @@ interface PersistedPreviewState {
   visionItems: VisionItem[];
   letters: LetterItem[];
   aboutSnapshots: AboutSnapshot[];
+  yearSongs: YearSong[];
+  favorites: FavoriteItem[];
+  bucketList: BucketListItem[];
 }
 
 interface ArchiveContextValue {
@@ -54,6 +63,10 @@ interface ArchiveContextValue {
   /** Letters with time-lock strictly enforced (locked letters have content: null) */
   letters: LetterItem[];
   aboutSnapshots: AboutSnapshot[];
+  // Phase 3
+  yearSongs: YearSong[];
+  favorites: FavoriteItem[];
+  bucketList: BucketListItem[];
   // Journal CRUD
   upsertJournal: (
     entry: Omit<JournalEntry, "id" | "created_at" | "updated_at"> & {
@@ -106,6 +119,27 @@ interface ArchiveContextValue {
     }
   ) => Promise<AboutSnapshot>;
   saveAnnualAboutSnapshot: (year: number) => Promise<AboutSnapshot>;
+  // Phase 3: Music of My Year CRUD
+  addYearSong: (
+    song: Omit<YearSong, "id" | "created_at">
+  ) => Promise<YearSong>;
+  deleteYearSong: (id: string) => Promise<void>;
+  // Phase 3: Favorites Shelf CRUD
+  addFavorite: (
+    fav: Omit<FavoriteItem, "id" | "created_at">
+  ) => Promise<FavoriteItem>;
+  deleteFavorite: (id: string) => Promise<void>;
+  // Phase 3: Soft Bucket List CRUD
+  addBucketItem: (
+    item: Omit<BucketListItem, "id" | "created_at" | "is_completed" | "completed_date" | "memory_note">
+  ) => Promise<BucketListItem>;
+  setBucketCompleted: (
+    id: string,
+    isCompleted: boolean,
+    completedDate?: string | null,
+    memoryNote?: string | null
+  ) => Promise<void>;
+  deleteBucketItem: (id: string) => Promise<void>;
   // Media upload
   uploadMediaFile: (
     file: File,
@@ -144,9 +178,35 @@ function readPreviewState(): PersistedPreviewState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PersistedPreviewState>;
+      const existingJournals = Array.isArray(parsed.journals)
+        ? parsed.journals
+        : SEED_JOURNALS;
+      const existingMemories = Array.isArray(parsed.memories)
+        ? parsed.memories
+        : SEED_MEMORIES;
+
+      // Gently merge Phase 3 On-This-Day / Hội An demo entries for existing preview users who haven't had Phase 3 hydrated yet
+      const needsPhase3Migration = !Array.isArray(parsed.yearSongs);
+      const journals = needsPhase3Migration
+        ? [
+            ...existingJournals,
+            ...SEED_JOURNALS.filter(
+              (sj) => !existingJournals.some((ej) => ej.id === sj.id)
+            ),
+          ]
+        : existingJournals;
+      const memories = needsPhase3Migration
+        ? [
+            ...existingMemories,
+            ...SEED_MEMORIES.filter(
+              (sm) => !existingMemories.some((em) => em.id === sm.id)
+            ),
+          ]
+        : existingMemories;
+
       return {
-        journals: Array.isArray(parsed.journals) ? parsed.journals : SEED_JOURNALS,
-        memories: Array.isArray(parsed.memories) ? parsed.memories : SEED_MEMORIES,
+        journals,
+        memories,
         years: Array.isArray(parsed.years) ? parsed.years : SEED_YEARS,
         visionItems: Array.isArray(parsed.visionItems)
           ? parsed.visionItems
@@ -155,6 +215,15 @@ function readPreviewState(): PersistedPreviewState {
         aboutSnapshots: Array.isArray(parsed.aboutSnapshots)
           ? parsed.aboutSnapshots
           : SEED_ABOUT_SNAPSHOTS,
+        yearSongs: Array.isArray(parsed.yearSongs)
+          ? parsed.yearSongs
+          : SEED_YEAR_SONGS,
+        favorites: Array.isArray(parsed.favorites)
+          ? parsed.favorites
+          : SEED_FAVORITES,
+        bucketList: Array.isArray(parsed.bucketList)
+          ? parsed.bucketList
+          : SEED_BUCKET_LIST,
       };
     }
   } catch {
@@ -167,6 +236,9 @@ function readPreviewState(): PersistedPreviewState {
     visionItems: SEED_VISION_ITEMS,
     letters: SEED_LETTERS,
     aboutSnapshots: SEED_ABOUT_SNAPSHOTS,
+    yearSongs: SEED_YEAR_SONGS,
+    favorites: SEED_FAVORITES,
+    bucketList: SEED_BUCKET_LIST,
   };
 }
 
@@ -207,9 +279,11 @@ export function ArchiveProvider({
   const [memories, setMemories] = useState<MemoryItem[]>([]);
   const [years, setYears] = useState<YearEntry[]>([]);
   const [visionItems, setVisionItems] = useState<VisionItem[]>([]);
-  // Raw letters retained privately for preview localStorage persistence; exposed `letters` strictly redacts locked content
   const [rawLetters, setRawLetters] = useState<LetterItem[]>([]);
   const [aboutSnapshots, setAboutSnapshots] = useState<AboutSnapshot[]>([]);
+  const [yearSongs, setYearSongs] = useState<YearSong[]>([]);
+  const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
+  const [bucketList, setBucketList] = useState<BucketListItem[]>([]);
 
   const hydrateSignedUrls = useCallback(
     async <T extends { path?: string; url: string }>(items: T[]): Promise<T[]> => {
@@ -232,7 +306,7 @@ export function ArchiveProvider({
     []
   );
 
-  // Load initial archive data (Phase 1 + Phase 2)
+  // Load initial archive data (Phase 1 + Phase 2 + Phase 3)
   useEffect(() => {
     let active = true;
 
@@ -251,6 +325,9 @@ export function ArchiveProvider({
         setVisionItems(state.visionItems);
         setRawLetters(state.letters);
         setAboutSnapshots(state.aboutSnapshots);
+        setYearSongs(state.yearSongs);
+        setFavorites(state.favorites);
+        setBucketList(state.bucketList);
         setLoading(false);
         return;
       }
@@ -261,34 +338,48 @@ export function ArchiveProvider({
         return;
       }
 
-      const [jRes, mRes, yRes, vRes, lRes, aRes] = await Promise.all([
-        supabase
-          .from("journals")
-          .select("*")
-          .order("entry_date", { ascending: false })
-          .order("created_at", { ascending: false }),
-        supabase
-          .from("memories")
-          .select("*")
-          .order("memory_date", { ascending: false })
-          .order("created_at", { ascending: false }),
-        supabase.from("years").select("*").order("year", { ascending: false }),
-        supabase
-          .from("vision_items")
-          .select("*")
-          .order("year", { ascending: false })
-          .order("created_at", { ascending: false }),
-        // Prefer server/DB-enforced time-lock view `letters_safe`
-        supabase
-          .from("letters_safe")
-          .select("*")
-          .order("unlock_date", { ascending: false })
-          .order("written_date", { ascending: false }),
-        supabase
-          .from("about_snapshots")
-          .select("*")
-          .order("year", { ascending: false, nullsFirst: true }),
-      ]);
+      const [jRes, mRes, yRes, vRes, lRes, aRes, sRes, fRes, bRes] =
+        await Promise.all([
+          supabase
+            .from("journals")
+            .select("*")
+            .order("entry_date", { ascending: false })
+            .order("created_at", { ascending: false }),
+          supabase
+            .from("memories")
+            .select("*")
+            .order("memory_date", { ascending: false })
+            .order("created_at", { ascending: false }),
+          supabase.from("years").select("*").order("year", { ascending: false }),
+          supabase
+            .from("vision_items")
+            .select("*")
+            .order("year", { ascending: false })
+            .order("created_at", { ascending: false }),
+          supabase
+            .from("letters_safe")
+            .select("*")
+            .order("unlock_date", { ascending: false })
+            .order("written_date", { ascending: false }),
+          supabase
+            .from("about_snapshots")
+            .select("*")
+            .order("year", { ascending: false, nullsFirst: true }),
+          supabase
+            .from("year_songs")
+            .select("*")
+            .order("year", { ascending: false })
+            .order("created_at", { ascending: true }),
+          supabase
+            .from("favorites")
+            .select("*")
+            .order("created_at", { ascending: false }),
+          supabase
+            .from("bucket_list")
+            .select("*")
+            .order("is_completed", { ascending: true })
+            .order("created_at", { ascending: false }),
+        ]);
 
       if (!active) return;
 
@@ -297,7 +388,6 @@ export function ArchiveProvider({
       const rawYears = (yRes.data ?? []) as YearEntry[];
       const rawVisions = (vRes.data ?? []) as VisionItem[];
 
-      // Fallback if letters_safe view hasn't been created yet
       let fetchedLetters: LetterItem[] = [];
       if (lRes.error) {
         const fallback = await supabase
@@ -315,6 +405,9 @@ export function ArchiveProvider({
       }
 
       const rawAbout = (aRes.data ?? []) as AboutSnapshot[];
+      const rawSongs = (sRes.data ?? []) as YearSong[];
+      const rawFavorites = (fRes.data ?? []) as FavoriteItem[];
+      const rawBucket = (bRes.data ?? []) as BucketListItem[];
 
       const hydratedJournals = await Promise.all(
         rawJournals.map(async (j) => ({
@@ -380,6 +473,9 @@ export function ArchiveProvider({
       setVisionItems(hydratedVisions);
       setRawLetters(fetchedLetters);
       setAboutSnapshots(normalizedAbout);
+      setYearSongs(rawSongs);
+      setFavorites(rawFavorites);
+      setBucketList(rawBucket);
       setLoading(false);
     }
 
@@ -399,6 +495,9 @@ export function ArchiveProvider({
         visionItems,
         letters: rawLetters,
         aboutSnapshots,
+        yearSongs,
+        favorites,
+        bucketList,
       });
     }
   }, [
@@ -408,11 +507,13 @@ export function ArchiveProvider({
     visionItems,
     rawLetters,
     aboutSnapshots,
+    yearSongs,
+    favorites,
+    bucketList,
     loading,
     user,
   ]);
 
-  // Strictly redact locked letters before exposing to any UI component
   const safeLetters = useMemo(
     () => rawLetters.map(enforceLetterLock),
     [rawLetters]
@@ -699,7 +800,7 @@ export function ArchiveProvider({
   );
 
   // ---------------------------------------------------------------------------
-  // Phase 2 CRUD — Dream Board (vision_items)
+  // Phase 2 CRUD — Dream Board, Letters, About Me
   // ---------------------------------------------------------------------------
   const upsertVisionItem = useCallback(
     async (
@@ -809,9 +910,6 @@ export function ArchiveProvider({
     [user]
   );
 
-  // ---------------------------------------------------------------------------
-  // Phase 2 CRUD — Time-Capsule Letters (letters)
-  // ---------------------------------------------------------------------------
   const createLetter = useCallback(
     async (
       letter: Omit<LetterItem, "id" | "created_at" | "is_opened"> & {
@@ -893,9 +991,6 @@ export function ArchiveProvider({
     [user]
   );
 
-  // ---------------------------------------------------------------------------
-  // Phase 2 CRUD — About Me & Annual Snapshots (about_snapshots)
-  // ---------------------------------------------------------------------------
   const upsertCurrentAbout = useCallback(
     async (
       profile: Omit<AboutSnapshot, "id" | "year" | "updated_at"> & {
@@ -1022,6 +1117,207 @@ export function ArchiveProvider({
   );
 
   // ---------------------------------------------------------------------------
+  // Phase 3 CRUD — Year Songs, Favorites Shelf, Soft Bucket List
+  // ---------------------------------------------------------------------------
+  const addYearSong = useCallback(
+    async (song: Omit<YearSong, "id" | "created_at">): Promise<YearSong> => {
+      const now = new Date().toISOString();
+      const id = makeId("song");
+      const fullSong: YearSong = {
+        ...song,
+        id,
+        user_id: user?.id,
+        created_at: now,
+      };
+
+      if (!user || user.isPreview) {
+        setYearSongs((prev) => [...prev, fullSong]);
+        return fullSong;
+      }
+
+      const supabase = createClient();
+      if (!supabase) return fullSong;
+
+      const { data, error } = await supabase
+        .from("year_songs")
+        .insert({
+          id,
+          user_id: user.id,
+          year: fullSong.year,
+          title: fullSong.title,
+          artist: fullSong.artist,
+          note: fullSong.note,
+          media_url: fullSong.media_url,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      const saved = data as YearSong;
+      setYearSongs((prev) => [...prev, saved]);
+      return saved;
+    },
+    [user]
+  );
+
+  const deleteYearSong = useCallback(
+    async (id: string) => {
+      setYearSongs((prev) => prev.filter((s) => s.id !== id));
+      if (!user || user.isPreview) return;
+      const supabase = createClient();
+      if (!supabase) return;
+      await supabase.from("year_songs").delete().eq("id", id);
+    },
+    [user]
+  );
+
+  const addFavorite = useCallback(
+    async (fav: Omit<FavoriteItem, "id" | "created_at">): Promise<FavoriteItem> => {
+      const now = new Date().toISOString();
+      const id = makeId("fav");
+      const fullFav: FavoriteItem = {
+        ...fav,
+        id,
+        user_id: user?.id,
+        created_at: now,
+      };
+
+      if (!user || user.isPreview) {
+        setFavorites((prev) => [fullFav, ...prev]);
+        return fullFav;
+      }
+
+      const supabase = createClient();
+      if (!supabase) return fullFav;
+
+      const { data, error } = await supabase
+        .from("favorites")
+        .insert({
+          id,
+          user_id: user.id,
+          category: fullFav.category,
+          title: fullFav.title,
+          creator: fullFav.creator,
+          note: fullFav.note,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      const saved = data as FavoriteItem;
+      setFavorites((prev) => [saved, ...prev]);
+      return saved;
+    },
+    [user]
+  );
+
+  const deleteFavorite = useCallback(
+    async (id: string) => {
+      setFavorites((prev) => prev.filter((f) => f.id !== id));
+      if (!user || user.isPreview) return;
+      const supabase = createClient();
+      if (!supabase) return;
+      await supabase.from("favorites").delete().eq("id", id);
+    },
+    [user]
+  );
+
+  const addBucketItem = useCallback(
+    async (
+      item: Omit<
+        BucketListItem,
+        "id" | "created_at" | "is_completed" | "completed_date" | "memory_note"
+      >
+    ): Promise<BucketListItem> => {
+      const now = new Date().toISOString();
+      const id = makeId("bkt");
+      const fullItem: BucketListItem = {
+        ...item,
+        id,
+        user_id: user?.id,
+        is_completed: false,
+        completed_date: null,
+        memory_note: null,
+        created_at: now,
+      };
+
+      if (!user || user.isPreview) {
+        setBucketList((prev) => [fullItem, ...prev]);
+        return fullItem;
+      }
+
+      const supabase = createClient();
+      if (!supabase) return fullItem;
+
+      const { data, error } = await supabase
+        .from("bucket_list")
+        .insert({
+          id,
+          user_id: user.id,
+          title: fullItem.title,
+          category: fullItem.category,
+          is_completed: false,
+          completed_date: null,
+          memory_note: null,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      const saved = data as BucketListItem;
+      setBucketList((prev) => [saved, ...prev]);
+      return saved;
+    },
+    [user]
+  );
+
+  const setBucketCompleted = useCallback(
+    async (
+      id: string,
+      isCompleted: boolean,
+      completedDate?: string | null,
+      memoryNote?: string | null
+    ) => {
+      setBucketList((prev) =>
+        prev.map((b) =>
+          b.id === id
+            ? {
+                ...b,
+                is_completed: isCompleted,
+                completed_date: isCompleted ? completedDate ?? null : null,
+                memory_note: isCompleted ? memoryNote ?? null : null,
+              }
+            : b
+        )
+      );
+
+      if (!user || user.isPreview) return;
+      const supabase = createClient();
+      if (!supabase) return;
+      await supabase
+        .from("bucket_list")
+        .update({
+          is_completed: isCompleted,
+          completed_date: isCompleted ? completedDate ?? null : null,
+          memory_note: isCompleted ? memoryNote ?? null : null,
+        })
+        .eq("id", id);
+    },
+    [user]
+  );
+
+  const deleteBucketItem = useCallback(
+    async (id: string) => {
+      setBucketList((prev) => prev.filter((b) => b.id !== id));
+      if (!user || user.isPreview) return;
+      const supabase = createClient();
+      if (!supabase) return;
+      await supabase.from("bucket_list").delete().eq("id", id);
+    },
+    [user]
+  );
+
+  // ---------------------------------------------------------------------------
   // Shared Media Upload, Reset & Sign Out
   // ---------------------------------------------------------------------------
   const uploadMediaFile = useCallback(
@@ -1081,6 +1377,9 @@ export function ArchiveProvider({
     setVisionItems(SEED_VISION_ITEMS);
     setRawLetters(SEED_LETTERS);
     setAboutSnapshots(SEED_ABOUT_SNAPSHOTS);
+    setYearSongs(SEED_YEAR_SONGS);
+    setFavorites(SEED_FAVORITES);
+    setBucketList(SEED_BUCKET_LIST);
     savePreviewState({
       journals: SEED_JOURNALS,
       memories: SEED_MEMORIES,
@@ -1088,6 +1387,9 @@ export function ArchiveProvider({
       visionItems: SEED_VISION_ITEMS,
       letters: SEED_LETTERS,
       aboutSnapshots: SEED_ABOUT_SNAPSHOTS,
+      yearSongs: SEED_YEAR_SONGS,
+      favorites: SEED_FAVORITES,
+      bucketList: SEED_BUCKET_LIST,
     });
   }, []);
 
@@ -1111,6 +1413,9 @@ export function ArchiveProvider({
       visionItems,
       letters: safeLetters,
       aboutSnapshots,
+      yearSongs,
+      favorites,
+      bucketList,
       upsertJournal,
       deleteJournal,
       upsertMemory,
@@ -1125,6 +1430,13 @@ export function ArchiveProvider({
       deleteLetter,
       upsertCurrentAbout,
       saveAnnualAboutSnapshot,
+      addYearSong,
+      deleteYearSong,
+      addFavorite,
+      deleteFavorite,
+      addBucketItem,
+      setBucketCompleted,
+      deleteBucketItem,
       uploadMediaFile,
       resetPreviewData,
       signOut,
@@ -1138,6 +1450,9 @@ export function ArchiveProvider({
       visionItems,
       safeLetters,
       aboutSnapshots,
+      yearSongs,
+      favorites,
+      bucketList,
       upsertJournal,
       deleteJournal,
       upsertMemory,
@@ -1152,6 +1467,13 @@ export function ArchiveProvider({
       deleteLetter,
       upsertCurrentAbout,
       saveAnnualAboutSnapshot,
+      addYearSong,
+      deleteYearSong,
+      addFavorite,
+      deleteFavorite,
+      addBucketItem,
+      setBucketCompleted,
+      deleteBucketItem,
       uploadMediaFile,
       resetPreviewData,
       signOut,

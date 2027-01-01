@@ -153,3 +153,42 @@ export function isLetterLocked(
   return letter.unlock_date > todayIso;
 }
 
+
+
+// -----------------------------------------------------------------------------
+// Phase 3: Memory Experience Types
+// -----------------------------------------------------------------------------
+
+export interface YearSong {
+  id: string;
+  user_id?: string;
+  year: number;
+  title: string;
+  artist: string;
+  note: string | null;
+  media_url: string | null;
+  created_at: string;
+}
+
+export type FavoriteCategory = "book" | "movie" | "quote";
+
+export interface FavoriteItem {
+  id: string;
+  user_id?: string;
+  category: FavoriteCategory;
+  title: string;
+  creator: string | null;
+  note: string | null;
+  created_at: string;
+}
+
+export interface BucketListItem {
+  id: string;
+  user_id?: string;
+  title: string;
+  category: string | null;
+  is_completed: boolean;
+  completed_date: string | null; // YYYY-MM-DD
+  memory_note: string | null;
+  created_at: string;
+}

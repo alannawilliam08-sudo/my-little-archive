@@ -7,6 +7,7 @@ import { useI18n } from "@/lib/i18n";
 import { PolaroidCard } from "@/components/memories/PolaroidCard";
 import { MemoryFlipModal } from "@/components/memories/MemoryFlipModal";
 import { MemoryFormModal } from "@/components/memories/MemoryFormModal";
+import { MemoryMap } from "@/components/memories/MemoryMap";
 import { ModalDialog } from "@/components/ui/ModalDialog";
 import type { MemoryItem } from "@/types/archive";
 
@@ -14,7 +15,7 @@ export function MemoriesView({ initialOpenNew = false }: { initialOpenNew?: bool
   const { memories, deleteMemory, loading } = useArchive();
   const { t, formatDate } = useI18n();
 
-  const [view, setView] = useState<"polaroid" | "gallery">("polaroid");
+  const [view, setView] = useState<"polaroid" | "gallery" | "map">("polaroid");
   const [activeMemory, setActiveMemory] = useState<MemoryItem | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [editingMemory, setEditingMemory] = useState<MemoryItem | null>(null);
@@ -113,19 +114,20 @@ export function MemoriesView({ initialOpenNew = false }: { initialOpenNew?: bool
               {t.memories.viewGallery}
             </button>
 
-            {/* Disabled / Coming Soon Map View for Phase 3 */}
+            {/* Active Phase 3 Memory Map View */}
             <button
               type="button"
-              disabled
-              aria-disabled="true"
-              title="Memory Map coming in Phase 3"
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-taupe/80 cursor-not-allowed opacity-75"
+              role="tab"
+              aria-selected={view === "map"}
+              onClick={() => setView("map")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                view === "map"
+                  ? "bg-cream text-mocha shadow-xs"
+                  : "text-taupe-readable hover:text-mocha"
+              }`}
             >
-              <MapPin className="w-3.5 h-3.5" />
+              <MapPin className="w-3.5 h-3.5 text-sage" />
               <span>{t.memories.viewMap}</span>
-              <span className="rounded-full bg-cream/90 border border-border-warm px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-taupe-readable">
-                {t.memories.comingSoon}
-              </span>
             </button>
           </div>
         </div>
@@ -158,6 +160,9 @@ export function MemoriesView({ initialOpenNew = false }: { initialOpenNew?: bool
             {t.memories.addMemory}
           </button>
         </div>
+      ) : view === "map" ? (
+        /* Memory Map View (Leaflet dynamically loaded ssr:false) */
+        <MemoryMap memories={memories} onSelectMemory={setActiveMemory} />
       ) : view === "polaroid" ? (
         /* Polaroid Grid View: 2 columns on mobile, 3-4 columns on desktop */
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-7 pt-3">
