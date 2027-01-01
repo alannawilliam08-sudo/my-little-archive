@@ -21,7 +21,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [infoMsg, setInfoMsg] = useState<string | null>(null);
 
   const supabaseReady = isSupabaseConfigured();
 
@@ -57,7 +56,6 @@ export default function LoginPage() {
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    setInfoMsg(null);
 
     const supabase = createClient();
     if (!supabase) {
@@ -82,18 +80,31 @@ export default function LoginPage() {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback`,
-          },
         });
+
         if (error) {
           setErrorMsg(error.message);
-        } else if (data.session) {
-          // Email confirmation is disabled in Supabase — user is signed in immediately
+          return;
+        }
+
+        if (data.session) {
           clearPreviewCookie();
           window.location.replace("/");
-        } else {
-          setInfoMsg(t.auth.checkEmail);
+          return;
+        }
+
+        // Confirm Email is disabled: automatically sign in immediately if signUp didn't return a session directly
+        const { data: signInData, error: signInError } =
+          await supabase.auth.signInWithPassword({
+            email,
+            password,
+          });
+
+        if (signInError) {
+          setErrorMsg(signInError.message || t.auth.invalidCredentials);
+        } else if (signInData.session) {
+          clearPreviewCookie();
+          window.location.replace("/");
         }
       }
     } finally {
@@ -151,7 +162,6 @@ export default function LoginPage() {
                 onClick={() => {
                   setMode("signin");
                   setErrorMsg(null);
-                  setInfoMsg(null);
                 }}
                 className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   mode === "signin"
@@ -166,7 +176,6 @@ export default function LoginPage() {
                 onClick={() => {
                   setMode("signup");
                   setErrorMsg(null);
-                  setInfoMsg(null);
                 }}
                 className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   mode === "signup"
@@ -232,12 +241,6 @@ export default function LoginPage() {
                   className="text-xs text-[#9C4A3A] bg-[#FBF1EE] border border-[#E7C6BD] rounded-lg px-3 py-2"
                 >
                   {errorMsg}
-                </p>
-              )}
-
-              {infoMsg && (
-                <p className="text-xs text-sage-hover bg-sage-tint border border-sage/30 rounded-lg px-3 py-2">
-                  {infoMsg}
                 </p>
               )}
 
