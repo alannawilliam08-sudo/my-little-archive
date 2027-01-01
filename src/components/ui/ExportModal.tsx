@@ -4,7 +4,7 @@ import React from "react";
 import { Download, FileJson, FileText } from "lucide-react";
 import { ModalDialog } from "@/components/ui/ModalDialog";
 import { useArchive } from "@/lib/archive-store";
-import { useI18n } from "@/lib/i18n";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   exportArchiveAsJson,
   exportArchiveAsMarkdown,
@@ -17,13 +17,32 @@ export function ExportModal({
   open: boolean;
   onClose: () => void;
 }) {
-  const { journals, memories, years } = useArchive();
-  const { t } = useI18n();
+  const {
+    journals,
+    memories,
+    years,
+    visionItems,
+    letters,
+    aboutSnapshots,
+  } = useArchive();
+  const { t } = useLanguage();
+
+  const bundle = {
+    journals,
+    memories,
+    years,
+    visionItems,
+    letters,
+    aboutSnapshots,
+  };
 
   const summary = t.export.summary
     .replace("{journals}", String(journals.length))
     .replace("{memories}", String(memories.length))
-    .replace("{years}", String(years.length));
+    .replace("{years}", String(years.length))
+    .replace("{vision}", String(visionItems.length))
+    .replace("{letters}", String(letters.length))
+    .replace("{about}", String(aboutSnapshots.length));
 
   return (
     <ModalDialog
@@ -37,7 +56,7 @@ export function ExportModal({
           <p className="text-sm text-taupe-readable leading-relaxed">
             {t.export.subtitle}
           </p>
-          <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-sage-tint px-3 py-1 text-xs font-medium text-mocha">
+          <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-sage-tint px-3 py-1.5 text-xs font-medium text-mocha">
             {summary}
           </p>
         </div>
@@ -59,7 +78,7 @@ export function ExportModal({
             </div>
             <button
               type="button"
-              onClick={() => exportArchiveAsJson(journals, memories, years)}
+              onClick={() => exportArchiveAsJson(bundle)}
               className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-sage px-3.5 py-2 text-xs font-medium text-cream hover:bg-sage-hover transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
@@ -83,7 +102,7 @@ export function ExportModal({
             </div>
             <button
               type="button"
-              onClick={() => exportArchiveAsMarkdown(journals, memories, years)}
+              onClick={() => exportArchiveAsMarkdown(bundle)}
               className="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg border border-border-warm bg-cream px-3.5 py-2 text-xs font-medium text-mocha hover:bg-desk transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />

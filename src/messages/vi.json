@@ -16,6 +16,15 @@
     "memoriesShort": "Kỷ niệm",
     "years": "03. Hành trình từng năm",
     "yearsShort": "Từng năm",
+    "selfDiscoveryGroup": "Khám phá bản thân",
+    "dreamBoard": "04. Bảng ước mơ",
+    "dreamBoardShort": "Ước mơ",
+    "letters": "05. Thư gửi bản thân",
+    "lettersShort": "Thư gửi",
+    "about": "06. Hành trình hiểu mình",
+    "aboutShort": "Hiểu mình",
+    "moreShort": "Thêm",
+    "moreDrawerTitle": "Khám phá bản thân & Lưu trữ",
     "export": "Sao lưu dữ liệu",
     "logout": "Đăng xuất",
     "exitPreview": "Thoát Xem trước",
@@ -223,13 +232,159 @@
   "export": {
     "title": "Sao lưu dữ liệu",
     "subtitle": "Kỷ niệm thuộc về riêng cậu. Tải bản sao lưu đầy đủ về máy bất cứ lúc nào.",
-    "summary": "{journals} trang nhật ký · {memories} kỷ niệm · {years} niên giám",
+    "summary": "{journals} trang nhật ký · {memories} kỷ niệm · {years} niên giám · {vision} ước mơ · {letters} bức thư · {about} phiên bản bản thân",
     "jsonTitle": "Bản sao lưu JSON đầy đủ",
-    "jsonDesc": "Dữ liệu có cấu trúc gồm toàn bộ trang viết, thẻ, thời gian, địa điểm và niên giám.",
+    "jsonDesc": "Dữ liệu có cấu trúc gồm nhật ký, kỷ niệm, niên giám, bảng ước mơ, thư gửi bản thân (thư niêm phong vẫn được bảo mật) và các phiên bản hiểu mình.",
     "jsonButton": "Tải tệp JSON",
     "mdTitle": "Cuốn sách Markdown dễ đọc",
     "mdDesc": "Bản tuyển tập định dạng gọn đẹp, thuận tiện để in ấn, lưu vào Obsidian hoặc đọc lại lâu dài.",
     "mdButton": "Tải tệp Markdown",
     "close": "Đóng"
+  },
+  "dreamBoard": {
+    "title": "Bảng ước mơ",
+    "subtitle": "Góc ghim dịu dàng cho những hình ảnh truyền cảm hứng, câu trích dẫn và mong ước của từng năm.",
+    "addCard": "Ghim lên bảng",
+    "addYear": "Thêm năm",
+    "addYearModalTitle": "Mở bảng ước mơ cho năm mới",
+    "compareYears": "So sánh các năm",
+    "exitCompare": "Xem một năm",
+    "compareSubtitle": "Đặt hai năm cạnh nhau để nhìn lại những điều đã nở hoa và những mong ước đã nhẹ nhàng đổi thay.",
+    "leftYearLabel": "Năm trước",
+    "rightYearLabel": "So sánh với",
+    "realizedStamp": "ĐÃ THÀNH HIỆN THỰC",
+    "markRealized": "Đánh dấu đã thực hiện",
+    "unmarkRealized": "Gỡ con dấu",
+    "realizedCount": "{done} / {total} đã thành hiện thực",
+    "emptyTitle": "Bảng ghim của năm này vẫn còn khoảng trống",
+    "emptySubtitle": "Hãy ghim một bức ảnh truyền cảm hứng, một câu trích dẫn hay một mong ước dịu dàng cho năm nay.",
+    "types": {
+      "image": "Ảnh truyền cảm hứng",
+      "quote": "Thẻ trích dẫn",
+      "goal": "Mong ước nhẹ nhàng"
+    },
+    "targetDateLabel": "Mốc dịu dàng",
+    "reflectionLabel": "Điều ấy đã đến thế nào",
+    "deleteCard": "Gỡ thẻ",
+    "modal": {
+      "title": "Ghim lên Bảng ước mơ",
+      "typeLabel": "Chọn kiểu thẻ",
+      "uploadImage": "Tải ảnh truyền cảm hứng",
+      "uploading": "Đang tải lên...",
+      "captionLabel": "Chú thích ngắn",
+      "captionPlaceholder": "VD: Những buổi sáng bình yên giữa rừng thông Đà Lạt",
+      "quoteLabel": "Câu trích dẫn truyền cảm hứng",
+      "quotePlaceholder": "Viết một câu chữ cậu muốn đồng hành suốt năm nay...",
+      "goalTitleLabel": "Mong ước hoặc dự định dịu dàng",
+      "goalTitlePlaceholder": "VD: Học vẽ màu nước và hoàn thành một cuốn sổ phác thảo",
+      "goalNoteLabel": "Đôi dòng ghi chú",
+      "goalNotePlaceholder": "Vì sao điều này lại khiến lòng cậu ấm áp lúc này?",
+      "deadlineLabel": "Ngày dự kiến (không bắt buộc)",
+      "save": "Ghim lên bảng",
+      "cancel": "Hủy"
+    },
+    "realizeModal": {
+      "title": "Đóng dấu Đã thành hiện thực",
+      "subtitle": "Dừng lại một nhịp thật chậm để lưu giữ cảm giác khi mong ước này trở thành sự thật.",
+      "noteLabel": "Ghi chú ngắn (không bắt buộc)",
+      "notePlaceholder": "Khi ấy cậu đang ở đâu, và điều đó đã diễn ra thế nào?",
+      "confirm": "Đóng dấu mực xanh",
+      "cancel": "Hủy"
+    }
+  },
+  "letters": {
+    "title": "Thư gửi bản thân",
+    "subtitle": "Những phong thư xuyên thời gian được niêm phong bằng sáp cho đến ngày cậu được mở ra đọc lại.",
+    "writeLetter": "Viết thư mới",
+    "filters": {
+      "all": "Tất cả phong thư",
+      "sealed": "Đang niêm phong",
+      "unlocked": "Đã sẵn sàng mở"
+    },
+    "recipients": {
+      "future_self": "Gửi tương lai",
+      "past_self": "Gửi quá khứ",
+      "birthday": "Ngày sinh nhật",
+      "goal_achieved": "Khi chạm ước mơ",
+      "year_end": "Cuối năm"
+    },
+    "writtenOn": "Viết ngày",
+    "unlocksOn": "Ngày mở",
+    "sealedUntil": "Niêm phong đến {date}",
+    "daysRemaining": "Còn {days} ngày nữa",
+    "unlockedReady": "Sẵn sàng mở thư",
+    "openedBadge": "Đã mở đọc",
+    "openEnvelope": "Mở dấu sáp & Đọc thư",
+    "readAgain": "Đọc lại bức thư",
+    "sealedNotice": "Phong thư này được niêm phong chặt đến {date}. Nội dung được giữ kín để trở thành món quà trọn vẹn đúng ngày hẹn.",
+    "emptyTitle": "Hòm thư thời gian đang chờ lá thư đầu tiên",
+    "emptySubtitle": "Viết vài dòng cho chính mình của tương lai, quá khứ hay sinh nhật tới và niêm phong lại nhé.",
+    "deleteLetter": "Xóa bức thư",
+    "deleteConfirmTitle": "Xóa phong thư này?",
+    "deleteConfirmDesc": "Phong thư sẽ bị xóa vĩnh viễn khỏi góc lưu trữ riêng tư của cậu.",
+    "modal": {
+      "title": "Viết một lá thư xuyên thời gian",
+      "letterTitleLabel": "Tiêu đề phong thư",
+      "letterTitlePlaceholder": "VD: Gửi chính mình vào đêm cuối năm tới",
+      "recipientLabel": "Người nhận",
+      "unlockDateLabel": "Ngày mở niêm phong",
+      "pastSelfNote": "Thư gửi bản thân của quá khứ sẽ được mở ngay sau khi lưu.",
+      "futureLockNote": "Khi chọn ngày mở trong tương lai, nội dung thư sẽ được khóa kín bằng dấu sáp cho đến đúng ngày đó.",
+      "bodyLabel": "Nội dung bức thư",
+      "bodyPlaceholder": "Cậu thân mến, hãy hít một hơi thật sâu trước khi đọc những dòng này...",
+      "sealButton": "Niêm phong thư",
+      "savePastButton": "Lưu bức thư",
+      "cancel": "Hủy"
+    },
+    "reader": {
+      "opening": "Đang mở dấu sáp...",
+      "postmark": "Hộp thư thời gian riêng tư",
+      "close": "Gấp lại & Đóng"
+    }
+  },
+  "about": {
+    "title": "Hành trình hiểu mình",
+    "subtitle": "Chân dung sống động về giá trị sống, niềm say mê và những mùa đổi thay của cậu.",
+    "currentTab": "Hiện tại",
+    "snapshotLabel": "Phiên bản {year}",
+    "saveSnapshot": "Lưu phiên bản năm nay",
+    "savedNotice": "Đã lưu vào góc riêng tư",
+    "savingNotice": "Đang lưu...",
+    "historicalBanner": "Đang xem lại phiên bản đã lưu năm {year} — một dấu mốc tĩnh lặng của cậu ngày ấy.",
+    "backToCurrent": "Quay về Hiện tại",
+    "snapshotSavedToast": "Đã lưu phiên bản năm {year} vào kho lưu trữ.",
+    "cards": {
+      "personality_values": {
+        "title": "Tính cách & Giá trị sống",
+        "placeholder": "Điều gì phản ánh đúng con người cậu nhất và những giá trị nào dẫn lối cho cậu?"
+      },
+      "interests_hobbies": {
+        "title": "Sở thích & Đam mê",
+        "placeholder": "Những điều khiến cậu quên cả thời gian theo cách dịu dàng nhất..."
+      },
+      "beliefs": {
+        "title": "Những điều mình tin tưởng",
+        "placeholder": "Những niềm tin tĩnh lặng cậu vẫn luôn nâng niu ở thời điểm này..."
+      },
+      "want_to_learn": {
+        "title": "Những điều muốn học hỏi",
+        "placeholder": "Kỹ năng, ngôn ngữ, món ăn hay câu hỏi đang gọi mời sự tò mò của cậu..."
+      },
+      "strengths_weaknesses": {
+        "title": "Điểm mạnh & Điểm cần rèn luyện",
+        "placeholder": "Nơi cậu tỏa sáng tự nhiên và những góc nhỏ cậu đang kiên nhẫn vun đắp..."
+      },
+      "changing_perspectives": {
+        "title": "Những góc nhìn đang thay đổi",
+        "placeholder": "Những suy nghĩ cậu đã bước qua hoặc cách cậu nhìn cuộc sống dịu dàng hơn trước..."
+      }
+    },
+    "snapshotModal": {
+      "title": "Lưu phiên bản bản thân của năm",
+      "subtitle": "Đóng băng một bản sao chỉ đọc của 6 thẻ hiểu mình hiện tại theo năm để sau này cậu có thể nhìn lại sự trưởng thành của chính mình.",
+      "yearLabel": "Năm lưu phiên bản",
+      "confirm": "Lưu phiên bản",
+      "cancel": "Hủy"
+    }
   }
 }

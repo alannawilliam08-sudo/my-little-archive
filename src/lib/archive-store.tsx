@@ -8,15 +8,26 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import type {
-  ArchiveUser,
-  JournalEntry,
-  MediaAttachment,
-  MemoryItem,
-  MemoryPhoto,
-  YearEntry,
+import {
+  isLetterLocked,
+  type AboutSnapshot,
+  type ArchiveUser,
+  type JournalEntry,
+  type LetterItem,
+  type MediaAttachment,
+  type MemoryItem,
+  type MemoryPhoto,
+  type VisionItem,
+  type YearEntry,
 } from "@/types/archive";
-import { SEED_JOURNALS, SEED_MEMORIES, SEED_YEARS } from "@/lib/seed-data";
+import {
+  SEED_ABOUT_SNAPSHOTS,
+  SEED_JOURNALS,
+  SEED_LETTERS,
+  SEED_MEMORIES,
+  SEED_VISION_ITEMS,
+  SEED_YEARS,
+} from "@/lib/seed-data";
 import { createClient } from "@/lib/supabase/client";
 import { PREVIEW_COOKIE_NAME } from "@/lib/supabase/config";
 
@@ -26,14 +37,23 @@ interface PersistedPreviewState {
   journals: JournalEntry[];
   memories: MemoryItem[];
   years: YearEntry[];
+  visionItems: VisionItem[];
+  letters: LetterItem[];
+  aboutSnapshots: AboutSnapshot[];
 }
 
 interface ArchiveContextValue {
   user: ArchiveUser | null;
   loading: boolean;
+  // Phase 1
   journals: JournalEntry[];
   memories: MemoryItem[];
   years: YearEntry[];
+  // Phase 2
+  visionItems: VisionItem[];
+  /** Letters with time-lock strictly enforced (locked letters have content: null) */
+  letters: LetterItem[];
+  aboutSnapshots: AboutSnapshot[];
   // Journal CRUD
   upsertJournal: (
     entry: Omit<JournalEntry, "id" | "created_at" | "updated_at"> & {
@@ -58,10 +78,38 @@ interface ArchiveContextValue {
     }
   ) => Promise<YearEntry>;
   createYearChapter: (year: number) => Promise<YearEntry>;
+  // Dream Board (Vision Items) CRUD
+  upsertVisionItem: (
+    item: Omit<VisionItem, "id" | "created_at"> & {
+      id?: string;
+      created_at?: string;
+    }
+  ) => Promise<VisionItem>;
+  deleteVisionItem: (id: string) => Promise<void>;
+  setVisionRealized: (
+    id: string,
+    isRealized: boolean,
+    realizedNote?: string | null
+  ) => Promise<void>;
+  // Letters CRUD
+  createLetter: (
+    letter: Omit<LetterItem, "id" | "created_at" | "is_opened"> & {
+      content: string;
+    }
+  ) => Promise<LetterItem>;
+  markLetterOpened: (id: string) => Promise<void>;
+  deleteLetter: (id: string) => Promise<void>;
+  // About Me CRUD
+  upsertCurrentAbout: (
+    profile: Omit<AboutSnapshot, "id" | "year" | "updated_at"> & {
+      id?: string;
+    }
+  ) => Promise<AboutSnapshot>;
+  saveAnnualAboutSnapshot: (year: number) => Promise<AboutSnapshot>;
   // Media upload
   uploadMediaFile: (
     file: File,
-    folder: "journals" | "memories" | "years"
+    folder: "journals" | "memories" | "years" | "vision"
   ) => Promise<MediaAttachment>;
   // Demo / Auth actions
   resetPreviewData: () => void;
@@ -77,6 +125,20 @@ function makeId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+function createEmptyAboutProfile(id?: string): AboutSnapshot {
+  return {
+    id: id || makeId("abt-current"),
+    year: null,
+    personality_values: "",
+    interests_hobbies: "",
+    beliefs: "",
+    want_to_learn: "",
+    strengths_weaknesses: "",
+    changing_perspectives: "",
+    updated_at: new Date().toISOString(),
+  };
+}
+
 function readPreviewState(): PersistedPreviewState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -86,6 +148,13 @@ function readPreviewState(): PersistedPreviewState {
         journals: Array.isArray(parsed.journals) ? parsed.journals : SEED_JOURNALS,
         memories: Array.isArray(parsed.memories) ? parsed.memories : SEED_MEMORIES,
         years: Array.isArray(parsed.years) ? parsed.years : SEED_YEARS,
+        visionItems: Array.isArray(parsed.visionItems)
+          ? parsed.visionItems
+          : SEED_VISION_ITEMS,
+        letters: Array.isArray(parsed.letters) ? parsed.letters : SEED_LETTERS,
+        aboutSnapshots: Array.isArray(parsed.aboutSnapshots)
+          ? parsed.aboutSnapshots
+          : SEED_ABOUT_SNAPSHOTS,
       };
     }
   } catch {
@@ -95,6 +164,9 @@ function readPreviewState(): PersistedPreviewState {
     journals: SEED_JOURNALS,
     memories: SEED_MEMORIES,
     years: SEED_YEARS,
+    visionItems: SEED_VISION_ITEMS,
+    letters: SEED_LETTERS,
+    aboutSnapshots: SEED_ABOUT_SNAPSHOTS,
   };
 }
 
@@ -115,6 +187,13 @@ function fileToDataUrl(file: File): Promise<string> {
   });
 }
 
+function enforceLetterLock(letter: LetterItem): LetterItem {
+  if (isLetterLocked(letter)) {
+    return { ...letter, content: null };
+  }
+  return letter;
+}
+
 export function ArchiveProvider({
   initialUser,
   children,
@@ -127,6 +206,10 @@ export function ArchiveProvider({
   const [journals, setJournals] = useState<JournalEntry[]>([]);
   const [memories, setMemories] = useState<MemoryItem[]>([]);
   const [years, setYears] = useState<YearEntry[]>([]);
+  const [visionItems, setVisionItems] = useState<VisionItem[]>([]);
+  // Raw letters retained privately for preview localStorage persistence; exposed `letters` strictly redacts locked content
+  const [rawLetters, setRawLetters] = useState<LetterItem[]>([]);
+  const [aboutSnapshots, setAboutSnapshots] = useState<AboutSnapshot[]>([]);
 
   const hydrateSignedUrls = useCallback(
     async <T extends { path?: string; url: string }>(items: T[]): Promise<T[]> => {
@@ -149,7 +232,7 @@ export function ArchiveProvider({
     []
   );
 
-  // Load initial archive data
+  // Load initial archive data (Phase 1 + Phase 2)
   useEffect(() => {
     let active = true;
 
@@ -165,6 +248,9 @@ export function ArchiveProvider({
         setJournals(state.journals);
         setMemories(state.memories);
         setYears(state.years);
+        setVisionItems(state.visionItems);
+        setRawLetters(state.letters);
+        setAboutSnapshots(state.aboutSnapshots);
         setLoading(false);
         return;
       }
@@ -175,7 +261,7 @@ export function ArchiveProvider({
         return;
       }
 
-      const [jRes, mRes, yRes] = await Promise.all([
+      const [jRes, mRes, yRes, vRes, lRes, aRes] = await Promise.all([
         supabase
           .from("journals")
           .select("*")
@@ -187,6 +273,21 @@ export function ArchiveProvider({
           .order("memory_date", { ascending: false })
           .order("created_at", { ascending: false }),
         supabase.from("years").select("*").order("year", { ascending: false }),
+        supabase
+          .from("vision_items")
+          .select("*")
+          .order("year", { ascending: false })
+          .order("created_at", { ascending: false }),
+        // Prefer server/DB-enforced time-lock view `letters_safe`
+        supabase
+          .from("letters_safe")
+          .select("*")
+          .order("unlock_date", { ascending: false })
+          .order("written_date", { ascending: false }),
+        supabase
+          .from("about_snapshots")
+          .select("*")
+          .order("year", { ascending: false, nullsFirst: true }),
       ]);
 
       if (!active) return;
@@ -194,6 +295,26 @@ export function ArchiveProvider({
       const rawJournals = (jRes.data ?? []) as JournalEntry[];
       const rawMemories = (mRes.data ?? []) as MemoryItem[];
       const rawYears = (yRes.data ?? []) as YearEntry[];
+      const rawVisions = (vRes.data ?? []) as VisionItem[];
+
+      // Fallback if letters_safe view hasn't been created yet
+      let fetchedLetters: LetterItem[] = [];
+      if (lRes.error) {
+        const fallback = await supabase
+          .from("letters")
+          .select("*")
+          .order("unlock_date", { ascending: false })
+          .order("written_date", { ascending: false });
+        fetchedLetters = ((fallback.data ?? []) as LetterItem[]).map(
+          enforceLetterLock
+        );
+      } else {
+        fetchedLetters = ((lRes.data ?? []) as LetterItem[]).map(
+          enforceLetterLock
+        );
+      }
+
+      const rawAbout = (aRes.data ?? []) as AboutSnapshot[];
 
       const hydratedJournals = await Promise.all(
         rawJournals.map(async (j) => ({
@@ -234,10 +355,31 @@ export function ArchiveProvider({
         })
       );
 
+      const hydratedVisions = await Promise.all(
+        rawVisions.map(async (v) => {
+          if (v.image_path) {
+            const { data } = await supabase.storage
+              .from("archive-media")
+              .createSignedUrl(v.image_path, 60 * 60 * 12);
+            if (data?.signedUrl) {
+              return { ...v, image_url: data.signedUrl };
+            }
+          }
+          return v;
+        })
+      );
+
+      const normalizedAbout = rawAbout.some((s) => s.year === null)
+        ? rawAbout
+        : [createEmptyAboutProfile(), ...rawAbout];
+
       if (!active) return;
       setJournals(hydratedJournals);
       setMemories(hydratedMemories);
       setYears(hydratedYears);
+      setVisionItems(hydratedVisions);
+      setRawLetters(fetchedLetters);
+      setAboutSnapshots(normalizedAbout);
       setLoading(false);
     }
 
@@ -250,10 +392,35 @@ export function ArchiveProvider({
   // Persist preview changes automatically
   useEffect(() => {
     if (!loading && user?.isPreview) {
-      savePreviewState({ journals, memories, years });
+      savePreviewState({
+        journals,
+        memories,
+        years,
+        visionItems,
+        letters: rawLetters,
+        aboutSnapshots,
+      });
     }
-  }, [journals, memories, years, loading, user]);
+  }, [
+    journals,
+    memories,
+    years,
+    visionItems,
+    rawLetters,
+    aboutSnapshots,
+    loading,
+    user,
+  ]);
 
+  // Strictly redact locked letters before exposing to any UI component
+  const safeLetters = useMemo(
+    () => rawLetters.map(enforceLetterLock),
+    [rawLetters]
+  );
+
+  // ---------------------------------------------------------------------------
+  // Phase 1 CRUD
+  // ---------------------------------------------------------------------------
   const upsertJournal = useCallback(
     async (
       entry: Omit<JournalEntry, "id" | "created_at" | "updated_at"> & {
@@ -531,10 +698,336 @@ export function ArchiveProvider({
     [years, upsertYear]
   );
 
+  // ---------------------------------------------------------------------------
+  // Phase 2 CRUD — Dream Board (vision_items)
+  // ---------------------------------------------------------------------------
+  const upsertVisionItem = useCallback(
+    async (
+      item: Omit<VisionItem, "id" | "created_at"> & {
+        id?: string;
+        created_at?: string;
+      }
+    ): Promise<VisionItem> => {
+      const now = new Date().toISOString();
+      const id = item.id || makeId("vis");
+      const fullItem: VisionItem = {
+        ...item,
+        id,
+        user_id: user?.id,
+        created_at: item.created_at ?? now,
+      };
+
+      const applyLocal = (saved: VisionItem) => {
+        setVisionItems((prev) => {
+          const exists = prev.some((v) => v.id === saved.id);
+          return exists
+            ? prev.map((v) => (v.id === saved.id ? saved : v))
+            : [saved, ...prev];
+        });
+      };
+
+      if (!user || user.isPreview) {
+        applyLocal(fullItem);
+        return fullItem;
+      }
+
+      const supabase = createClient();
+      if (!supabase) return fullItem;
+
+      const payload = {
+        id,
+        user_id: user.id,
+        year: fullItem.year,
+        type: fullItem.type,
+        title: fullItem.title ?? null,
+        content: fullItem.content,
+        image_url: fullItem.image_path ? null : fullItem.image_url,
+        image_path: fullItem.image_path ?? null,
+        deadline: fullItem.deadline,
+        is_realized: fullItem.is_realized,
+        realized_note: fullItem.realized_note,
+      };
+
+      const { data, error } = await supabase
+        .from("vision_items")
+        .upsert(payload)
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      const saved: VisionItem = {
+        ...(data as VisionItem),
+        image_url: fullItem.image_url,
+      };
+      applyLocal(saved);
+      return saved;
+    },
+    [user]
+  );
+
+  const deleteVisionItem = useCallback(
+    async (id: string) => {
+      setVisionItems((prev) => prev.filter((v) => v.id !== id));
+      if (!user || user.isPreview) return;
+      const supabase = createClient();
+      if (!supabase) return;
+      await supabase.from("vision_items").delete().eq("id", id);
+    },
+    [user]
+  );
+
+  const setVisionRealized = useCallback(
+    async (
+      id: string,
+      isRealized: boolean,
+      realizedNote?: string | null
+    ) => {
+      setVisionItems((prev) =>
+        prev.map((v) =>
+          v.id === id
+            ? {
+                ...v,
+                is_realized: isRealized,
+                realized_note: isRealized ? realizedNote ?? v.realized_note : null,
+              }
+            : v
+        )
+      );
+
+      if (!user || user.isPreview) return;
+      const supabase = createClient();
+      if (!supabase) return;
+      await supabase
+        .from("vision_items")
+        .update({
+          is_realized: isRealized,
+          realized_note: isRealized ? realizedNote ?? null : null,
+        })
+        .eq("id", id);
+    },
+    [user]
+  );
+
+  // ---------------------------------------------------------------------------
+  // Phase 2 CRUD — Time-Capsule Letters (letters)
+  // ---------------------------------------------------------------------------
+  const createLetter = useCallback(
+    async (
+      letter: Omit<LetterItem, "id" | "created_at" | "is_opened"> & {
+        content: string;
+      }
+    ): Promise<LetterItem> => {
+      const now = new Date().toISOString();
+      const id = makeId("ltr");
+      const effectiveUnlock =
+        letter.recipient_type === "past_self"
+          ? letter.written_date
+          : letter.unlock_date;
+
+      const fullLetter: LetterItem = {
+        id,
+        user_id: user?.id,
+        title: letter.title.trim(),
+        recipient_type: letter.recipient_type,
+        content: letter.content,
+        written_date: letter.written_date,
+        unlock_date: effectiveUnlock,
+        is_opened: letter.recipient_type === "past_self",
+        created_at: now,
+      };
+
+      if (!user || user.isPreview) {
+        setRawLetters((prev) => [fullLetter, ...prev]);
+        return enforceLetterLock(fullLetter);
+      }
+
+      const supabase = createClient();
+      if (!supabase) return enforceLetterLock(fullLetter);
+
+      const { data, error } = await supabase
+        .from("letters")
+        .insert({
+          id,
+          user_id: user.id,
+          title: fullLetter.title,
+          recipient_type: fullLetter.recipient_type,
+          content: fullLetter.content,
+          written_date: fullLetter.written_date,
+          unlock_date: fullLetter.unlock_date,
+          is_opened: fullLetter.is_opened,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      const safeSaved = enforceLetterLock(data as LetterItem);
+      setRawLetters((prev) => [safeSaved, ...prev]);
+      return safeSaved;
+    },
+    [user]
+  );
+
+  const markLetterOpened = useCallback(
+    async (id: string) => {
+      setRawLetters((prev) =>
+        prev.map((l) => (l.id === id ? { ...l, is_opened: true } : l))
+      );
+      if (!user || user.isPreview) return;
+      const supabase = createClient();
+      if (!supabase) return;
+      await supabase.from("letters").update({ is_opened: true }).eq("id", id);
+    },
+    [user]
+  );
+
+  const deleteLetter = useCallback(
+    async (id: string) => {
+      setRawLetters((prev) => prev.filter((l) => l.id !== id));
+      if (!user || user.isPreview) return;
+      const supabase = createClient();
+      if (!supabase) return;
+      await supabase.from("letters").delete().eq("id", id);
+    },
+    [user]
+  );
+
+  // ---------------------------------------------------------------------------
+  // Phase 2 CRUD — About Me & Annual Snapshots (about_snapshots)
+  // ---------------------------------------------------------------------------
+  const upsertCurrentAbout = useCallback(
+    async (
+      profile: Omit<AboutSnapshot, "id" | "year" | "updated_at"> & {
+        id?: string;
+      }
+    ): Promise<AboutSnapshot> => {
+      const now = new Date().toISOString();
+      const existingCurrent = aboutSnapshots.find((s) => s.year === null);
+      const id = profile.id || existingCurrent?.id || makeId("abt-current");
+      const fullProfile: AboutSnapshot = {
+        ...profile,
+        id,
+        user_id: user?.id,
+        year: null,
+        updated_at: now,
+      };
+
+      const applyLocal = (saved: AboutSnapshot) => {
+        setAboutSnapshots((prev) => {
+          const exists = prev.some((s) => s.year === null);
+          return exists
+            ? prev.map((s) => (s.year === null ? saved : s))
+            : [saved, ...prev];
+        });
+      };
+
+      if (!user || user.isPreview) {
+        applyLocal(fullProfile);
+        return fullProfile;
+      }
+
+      const supabase = createClient();
+      if (!supabase) return fullProfile;
+
+      const { data, error } = await supabase
+        .from("about_snapshots")
+        .upsert({
+          id,
+          user_id: user.id,
+          year: null,
+          personality_values: fullProfile.personality_values,
+          interests_hobbies: fullProfile.interests_hobbies,
+          beliefs: fullProfile.beliefs,
+          want_to_learn: fullProfile.want_to_learn,
+          strengths_weaknesses: fullProfile.strengths_weaknesses,
+          changing_perspectives: fullProfile.changing_perspectives,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      const saved = data as AboutSnapshot;
+      applyLocal(saved);
+      return saved;
+    },
+    [user, aboutSnapshots]
+  );
+
+  const saveAnnualAboutSnapshot = useCallback(
+    async (year: number): Promise<AboutSnapshot> => {
+      const now = new Date().toISOString();
+      const current =
+        aboutSnapshots.find((s) => s.year === null) ?? createEmptyAboutProfile();
+      const existingForYear = aboutSnapshots.find((s) => s.year === year);
+      const id = existingForYear?.id || makeId(`abt-${year}`);
+
+      const frozen: AboutSnapshot = {
+        id,
+        user_id: user?.id,
+        year,
+        personality_values: current.personality_values,
+        interests_hobbies: current.interests_hobbies,
+        beliefs: current.beliefs,
+        want_to_learn: current.want_to_learn,
+        strengths_weaknesses: current.strengths_weaknesses,
+        changing_perspectives: current.changing_perspectives,
+        updated_at: now,
+      };
+
+      const applyLocal = (saved: AboutSnapshot) => {
+        setAboutSnapshots((prev) => {
+          const exists = prev.some((s) => s.year === year);
+          const next = exists
+            ? prev.map((s) => (s.year === year ? saved : s))
+            : [...prev, saved];
+          return next.sort((a, b) => {
+            if (a.year === null) return -1;
+            if (b.year === null) return 1;
+            return b.year - a.year;
+          });
+        });
+      };
+
+      if (!user || user.isPreview) {
+        applyLocal(frozen);
+        return frozen;
+      }
+
+      const supabase = createClient();
+      if (!supabase) return frozen;
+
+      const { data, error } = await supabase
+        .from("about_snapshots")
+        .upsert({
+          id,
+          user_id: user.id,
+          year,
+          personality_values: frozen.personality_values,
+          interests_hobbies: frozen.interests_hobbies,
+          beliefs: frozen.beliefs,
+          want_to_learn: frozen.want_to_learn,
+          strengths_weaknesses: frozen.strengths_weaknesses,
+          changing_perspectives: frozen.changing_perspectives,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      const saved = data as AboutSnapshot;
+      applyLocal(saved);
+      return saved;
+    },
+    [user, aboutSnapshots]
+  );
+
+  // ---------------------------------------------------------------------------
+  // Shared Media Upload, Reset & Sign Out
+  // ---------------------------------------------------------------------------
   const uploadMediaFile = useCallback(
     async (
       file: File,
-      folder: "journals" | "memories" | "years"
+      folder: "journals" | "memories" | "years" | "vision"
     ): Promise<MediaAttachment> => {
       const isVideo = file.type.startsWith("video/");
       const id = makeId("media");
@@ -585,10 +1078,16 @@ export function ArchiveProvider({
     setJournals(SEED_JOURNALS);
     setMemories(SEED_MEMORIES);
     setYears(SEED_YEARS);
+    setVisionItems(SEED_VISION_ITEMS);
+    setRawLetters(SEED_LETTERS);
+    setAboutSnapshots(SEED_ABOUT_SNAPSHOTS);
     savePreviewState({
       journals: SEED_JOURNALS,
       memories: SEED_MEMORIES,
       years: SEED_YEARS,
+      visionItems: SEED_VISION_ITEMS,
+      letters: SEED_LETTERS,
+      aboutSnapshots: SEED_ABOUT_SNAPSHOTS,
     });
   }, []);
 
@@ -609,12 +1108,23 @@ export function ArchiveProvider({
       journals,
       memories,
       years,
+      visionItems,
+      letters: safeLetters,
+      aboutSnapshots,
       upsertJournal,
       deleteJournal,
       upsertMemory,
       deleteMemory,
       upsertYear,
       createYearChapter,
+      upsertVisionItem,
+      deleteVisionItem,
+      setVisionRealized,
+      createLetter,
+      markLetterOpened,
+      deleteLetter,
+      upsertCurrentAbout,
+      saveAnnualAboutSnapshot,
       uploadMediaFile,
       resetPreviewData,
       signOut,
@@ -625,12 +1135,23 @@ export function ArchiveProvider({
       journals,
       memories,
       years,
+      visionItems,
+      safeLetters,
+      aboutSnapshots,
       upsertJournal,
       deleteJournal,
       upsertMemory,
       deleteMemory,
       upsertYear,
       createYearChapter,
+      upsertVisionItem,
+      deleteVisionItem,
+      setVisionRealized,
+      createLetter,
+      markLetterOpened,
+      deleteLetter,
+      upsertCurrentAbout,
+      saveAnnualAboutSnapshot,
       uploadMediaFile,
       resetPreviewData,
       signOut,

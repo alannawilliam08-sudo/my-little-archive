@@ -81,3 +81,75 @@ export const DEFAULT_JOURNAL_TAGS = [
   "Travel",
   "Thoughts",
 ] as const;
+
+// -----------------------------------------------------------------------------
+// Phase 2: Self-Discovery Types
+// -----------------------------------------------------------------------------
+
+export type VisionItemType = "image" | "quote" | "goal";
+
+export interface VisionItem {
+  id: string;
+  user_id?: string;
+  year: number;
+  type: VisionItemType;
+  title?: string | null;
+  content: string;
+  image_url: string | null;
+  image_path?: string | null;
+  deadline: string | null; // YYYY-MM-DD
+  is_realized: boolean;
+  realized_note: string | null;
+  created_at: string;
+}
+
+export type LetterRecipientType =
+  | "future_self"
+  | "past_self"
+  | "birthday"
+  | "goal_achieved"
+  | "year_end";
+
+export interface LetterItem {
+  id: string;
+  user_id?: string;
+  title: string;
+  recipient_type: LetterRecipientType;
+  /** Redacted to null when sealed/locked before unlock_date */
+  content: string | null;
+  written_date: string; // YYYY-MM-DD
+  unlock_date: string; // YYYY-MM-DD
+  is_opened: boolean;
+  created_at: string;
+}
+
+export interface AboutSnapshot {
+  id: string;
+  user_id?: string;
+  /** null represents the live Current active profile */
+  year: number | null;
+  personality_values: string;
+  interests_hobbies: string;
+  beliefs: string;
+  want_to_learn: string;
+  strengths_weaknesses: string;
+  changing_perspectives: string;
+  updated_at: string;
+}
+
+export function getLocalTodayIso(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
+    2,
+    "0"
+  )}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
+export function isLetterLocked(
+  letter: Pick<LetterItem, "recipient_type" | "unlock_date">,
+  todayIso: string = getLocalTodayIso()
+): boolean {
+  if (letter.recipient_type === "past_self") return false;
+  return letter.unlock_date > todayIso;
+}
+

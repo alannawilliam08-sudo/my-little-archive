@@ -16,6 +16,15 @@
     "memoriesShort": "Memories",
     "years": "03. My Years",
     "yearsShort": "Years",
+    "selfDiscoveryGroup": "Self-Discovery",
+    "dreamBoard": "04. Dream Board",
+    "dreamBoardShort": "Dreams",
+    "letters": "05. Letters to Myself",
+    "lettersShort": "Letters",
+    "about": "06. About Me",
+    "aboutShort": "About Me",
+    "moreShort": "More",
+    "moreDrawerTitle": "Self-Discovery & Archive",
     "export": "Export Archive",
     "logout": "Sign Out",
     "exitPreview": "Exit Preview",
@@ -223,13 +232,159 @@
   "export": {
     "title": "Export Archive",
     "subtitle": "Your memories belong to you. Download a full local backup anytime.",
-    "summary": "{journals} journal pages · {memories} memories · {years} yearbooks",
+    "summary": "{journals} journal pages · {memories} memories · {years} yearbooks · {vision} visions · {letters} letters · {about} self-snapshots",
     "jsonTitle": "Complete JSON Backup",
-    "jsonDesc": "Structured data including all entries, tags, timestamps, locations, and yearbook fields.",
+    "jsonDesc": "Structured data including journals, memories, yearbooks, dream boards, letters (sealed letters stay redacted), and self-discovery snapshots.",
     "jsonButton": "Download JSON",
     "mdTitle": "Readable Markdown Book",
     "mdDesc": "A warm, human-readable anthology formatted for printing, Obsidian, or long-term reading.",
     "mdButton": "Download Markdown",
     "close": "Close"
+  },
+  "dreamBoard": {
+    "title": "Dream Board",
+    "subtitle": "A soft pinboard of visual wishes, gentle quotes, and intentions for each year.",
+    "addCard": "Pin to Board",
+    "addYear": "Add Year",
+    "addYearModalTitle": "Begin a New Vision Board Year",
+    "compareYears": "Compare Years",
+    "exitCompare": "Single Board View",
+    "compareSubtitle": "Place two chapters side by side to notice what blossomed and what gently shifted.",
+    "leftYearLabel": "Earlier Year",
+    "rightYearLabel": "Compare With",
+    "realizedStamp": "REALIZED",
+    "markRealized": "Mark as Realized",
+    "unmarkRealized": "Undo Stamp",
+    "realizedCount": "{done} of {total} realized",
+    "emptyTitle": "This year's corkboard is still open",
+    "emptySubtitle": "Pin a photograph, a quiet quote, or a soft wish you want to carry into this chapter.",
+    "types": {
+      "image": "Inspiration Image",
+      "quote": "Quote Card",
+      "goal": "Soft Goal / Wish"
+    },
+    "targetDateLabel": "Gentle horizon",
+    "reflectionLabel": "How it happened",
+    "deleteCard": "Remove",
+    "modal": {
+      "title": "Pin to Your Dream Board",
+      "typeLabel": "Choose card style",
+      "uploadImage": "Upload inspiration photo",
+      "uploading": "Uploading...",
+      "captionLabel": "Short caption",
+      "captionPlaceholder": "e.g., Quiet mornings surrounded by pine trees",
+      "quoteLabel": "Inspiring quote",
+      "quotePlaceholder": "Write a line you want to live alongside this year...",
+      "goalTitleLabel": "Soft wish or intention",
+      "goalTitlePlaceholder": "e.g., Learn watercolor sketching",
+      "goalNoteLabel": "Gentle reflection note",
+      "goalNotePlaceholder": "Why does this matter to your heart right now?",
+      "deadlineLabel": "Optional target date",
+      "save": "Pin to Board",
+      "cancel": "Cancel"
+    },
+    "realizeModal": {
+      "title": "Stamp as Realized",
+      "subtitle": "Pause for a quiet second to remember how this wish came true.",
+      "noteLabel": "Brief reflection (optional)",
+      "notePlaceholder": "Where were you, and how did it feel when it happened?",
+      "confirm": "Stamp REALIZED",
+      "cancel": "Cancel"
+    }
+  },
+  "letters": {
+    "title": "Letters to Myself",
+    "subtitle": "Time-capsule envelopes sealed with wax until the day you are meant to open them.",
+    "writeLetter": "Write a Letter",
+    "filters": {
+      "all": "All Envelopes",
+      "sealed": "Sealed",
+      "unlocked": "Ready to Read"
+    },
+    "recipients": {
+      "future_self": "Future Self",
+      "past_self": "Past Self",
+      "birthday": "Birthday",
+      "goal_achieved": "Goal Achieved",
+      "year_end": "Year-End"
+    },
+    "writtenOn": "Written",
+    "unlocksOn": "Unlocks",
+    "sealedUntil": "Sealed until {date}",
+    "daysRemaining": "{days} days remaining",
+    "unlockedReady": "Ready to open",
+    "openedBadge": "Opened",
+    "openEnvelope": "Break Wax Seal & Read",
+    "readAgain": "Read Letter",
+    "sealedNotice": "This envelope stays tightly sealed until {date}. Its words are kept hidden so they arrive as a true gift.",
+    "emptyTitle": "Your letterbox is waiting",
+    "emptySubtitle": "Write a quiet note to your future self, past self, or next birthday and seal it in time.",
+    "deleteLetter": "Delete Letter",
+    "deleteConfirmTitle": "Discard this letter?",
+    "deleteConfirmDesc": "This envelope will be permanently removed from your private archive.",
+    "modal": {
+      "title": "Compose a Time-Capsule Letter",
+      "letterTitleLabel": "Envelope Title",
+      "letterTitlePlaceholder": "e.g., To Myself on Next Winter's Eve",
+      "recipientLabel": "Addressed To",
+      "unlockDateLabel": "Unlock Date",
+      "pastSelfNote": "Letters addressed to your Past Self unlock immediately upon saving.",
+      "futureLockNote": "Once sealed for a future date, the letter stays hidden behind a wax seal until that morning arrives.",
+      "bodyLabel": "Your Letter",
+      "bodyPlaceholder": "Dear me, take a deep breath before reading this...",
+      "sealButton": "Seal Envelope",
+      "savePastButton": "Save Letter",
+      "cancel": "Cancel"
+    },
+    "reader": {
+      "opening": "Unsealing envelope...",
+      "postmark": "Private Time Capsule",
+      "close": "Fold & Close"
+    }
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "A living self-portrait of your values, curiosities, and changing seasons.",
+    "currentTab": "Current",
+    "snapshotLabel": "{year} Snapshot",
+    "saveSnapshot": "Save Annual Snapshot",
+    "savedNotice": "Saved to your private archive",
+    "savingNotice": "Saving...",
+    "historicalBanner": "Viewing your preserved {year} snapshot — a quiet time-capsule of who you were then.",
+    "backToCurrent": "Return to Current",
+    "snapshotSavedToast": "Saved {year} snapshot to your archive.",
+    "cards": {
+      "personality_values": {
+        "title": "Personality & Values",
+        "placeholder": "What feels most true to your nature and what principles guide you gently?"
+      },
+      "interests_hobbies": {
+        "title": "Interests & Hobbies",
+        "placeholder": "Things that make you lose track of time in the best way..."
+      },
+      "beliefs": {
+        "title": "Things I Believe In",
+        "placeholder": "Quiet truths and convictions you hold close right now..."
+      },
+      "want_to_learn": {
+        "title": "Things I Want to Learn",
+        "placeholder": "Crafts, languages, recipes, or questions pulling at your curiosity..."
+      },
+      "strengths_weaknesses": {
+        "title": "My Strengths & Weaknesses",
+        "placeholder": "Where you shine naturally, and the tender edges you are still growing into..."
+      },
+      "changing_perspectives": {
+        "title": "My Changing Perspectives",
+        "placeholder": "Mindsets you have outgrown or ways you now see the world differently..."
+      }
+    },
+    "snapshotModal": {
+      "title": "Freeze an Annual Snapshot",
+      "subtitle": "Preserve a read-only copy of your current 6 reflection cards under a year so you can time-travel back to this version of yourself.",
+      "yearLabel": "Snapshot Year",
+      "confirm": "Save Snapshot",
+      "cancel": "Cancel"
+    }
   }
 }

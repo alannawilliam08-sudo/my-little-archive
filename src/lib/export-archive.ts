@@ -1,4 +1,21 @@
-import type { JournalEntry, MemoryItem, YearEntry } from "@/types/archive";
+import {
+  isLetterLocked,
+  type AboutSnapshot,
+  type JournalEntry,
+  type LetterItem,
+  type MemoryItem,
+  type VisionItem,
+  type YearEntry,
+} from "@/types/archive";
+
+export interface ArchiveExportBundle {
+  journals: JournalEntry[];
+  memories: MemoryItem[];
+  years: YearEntry[];
+  visionItems: VisionItem[];
+  letters: LetterItem[];
+  aboutSnapshots: AboutSnapshot[];
+}
 
 export interface ArchiveExportPayload {
   archive: string;
@@ -7,6 +24,14 @@ export interface ArchiveExportPayload {
   journals: JournalEntry[];
   memories: MemoryItem[];
   years: YearEntry[];
+  vision_items: VisionItem[];
+  letters: Array<
+    Omit<LetterItem, "content"> & {
+      is_sealed: boolean;
+      content: string | null;
+    }
+  >;
+  about_snapshots: AboutSnapshot[];
 }
 
 function triggerDownload(filename: string, content: string, mimeType: string) {
@@ -29,18 +54,24 @@ function todayStamp(): string {
   return `${y}-${m}-${d}`;
 }
 
-export function exportArchiveAsJson(
-  journals: JournalEntry[],
-  memories: MemoryItem[],
-  years: YearEntry[]
-) {
+export function exportArchiveAsJson(bundle: ArchiveExportBundle) {
   const payload: ArchiveExportPayload = {
     archive: "MY LITTLE ARCHIVE",
     exportedAt: new Date().toISOString(),
-    version: "1.0",
-    journals,
-    memories,
-    years,
+    version: "2.0",
+    journals: bundle.journals,
+    memories: bundle.memories,
+    years: bundle.years,
+    vision_items: bundle.visionItems,
+    letters: bundle.letters.map((letter) => {
+      const sealed = isLetterLocked(letter);
+      return {
+        ...letter,
+        is_sealed: sealed,
+        content: sealed ? null : letter.content,
+      };
+    }),
+    about_snapshots: bundle.aboutSnapshots,
   };
   triggerDownload(
     `my-little-archive-${todayStamp()}.json`,
@@ -49,21 +80,18 @@ export function exportArchiveAsJson(
   );
 }
 
-export function exportArchiveAsMarkdown(
-  journals: JournalEntry[],
-  memories: MemoryItem[],
-  years: YearEntry[]
-) {
+export function exportArchiveAsMarkdown(bundle: ArchiveExportBundle) {
   const lines: string[] = [];
   lines.push("# MY LITTLE ARCHIVE");
   lines.push(`> Personal backup exported on ${todayStamp()}`);
   lines.push("");
 
+  // 01. My Journal
   lines.push("---");
   lines.push("## 01. My Journal");
   lines.push("");
 
-  const sortedJournals = [...journals].sort((a, b) =>
+  const sortedJournals = [...bundle.journals].sort((a, b) =>
     b.entry_date.localeCompare(a.entry_date)
   );
   for (const entry of sortedJournals) {
@@ -81,11 +109,12 @@ export function exportArchiveAsMarkdown(
     lines.push("");
   }
 
+  // 02. Memories
   lines.push("---");
   lines.push("## 02. Memories");
   lines.push("");
 
-  const sortedMemories = [...memories].sort((a, b) =>
+  const sortedMemories = [...bundle.memories].sort((a, b) =>
     b.memory_date.localeCompare(a.memory_date)
   );
   for (const memory of sortedMemories) {
@@ -102,11 +131,12 @@ export function exportArchiveAsMarkdown(
     lines.push("");
   }
 
+  // 03. My Years
   lines.push("---");
   lines.push("## 03. My Years");
   lines.push("");
 
-  const sortedYears = [...years].sort((a, b) => b.year - a.year);
+  const sortedYears = [...bundle.years].sort((a, b) => b.year - a.year);
   for (const yr of sortedYears) {
     lines.push(`### Year ${yr.year}`);
     const words = yr.three_words.filter(Boolean);
@@ -148,6 +178,89 @@ export function exportArchiveAsMarkdown(
       lines.push("#### Letter to My Past Self");
       lines.push(yr.letter_to_past_self);
       lines.push("");
+    }
+  }
+
+  // 04. Dream Board
+  lines.push("---");
+  lines.push("## 04. Dream Board");
+  lines.push("");
+
+  const visionYears = Array.from(
+    new Set(bundle.visionItems.map((v) => v.year))
+  ).sort((a, b) => b - a);
+  for (const yr of visionYears) {
+    lines.push(`### ${yr} Vision Board`);
+    const items = bundle.visionItems.filter((v) => v.year === yr);
+    for (const item of items) {
+      const stamp = item.is_realized ? " **[REALIZED]**" : "";
+      const heading = item.title ? `${item.title} — ` : "";
+      lines.push(`- **(${item.type})** ${heading}${item.content.replace(/\n/g, " ")}${stamp}`);
+      if (item.deadline) {
+        lines.push(`  - Target date: ${item.deadline}`);
+      }
+      if (item.is_realized && item.realized_note) {
+        lines.push(`  - Reflection: ${item.realized_note}`);
+      }
+    }
+    lines.push("");
+  }
+
+  // 05. Letters to Myself
+  lines.push("---");
+  lines.push("## 05. Letters to Myself");
+  lines.push("");
+
+  const sortedLetters = [...bundle.letters].sort((a, b) =>
+    b.written_date.localeCompare(a.written_date)
+  );
+  for (const letter of sortedLetters) {
+    const sealed = isLetterLocked(letter);
+    lines.push(
+      `### ${letter.title || "Untitled Letter"}${sealed ? " *(Sealed)*" : ""}`
+    );
+    lines.push(`- **Recipient:** ${letter.recipient_type}`);
+    lines.push(`- **Written:** ${letter.written_date}`);
+    lines.push(`- **Unlock Date:** ${letter.unlock_date}`);
+    lines.push("");
+    if (sealed) {
+      lines.push(`> *[Sealed time-capsule letter — unlocks on ${letter.unlock_date}]*`);
+    } else {
+      lines.push((letter.content ?? "").trim());
+    }
+    lines.push("");
+  }
+
+  // 06. About Me & Annual Snapshots
+  lines.push("---");
+  lines.push("## 06. About Me");
+  lines.push("");
+
+  const sortedSnapshots = [...bundle.aboutSnapshots].sort((a, b) => {
+    if (a.year === null) return -1;
+    if (b.year === null) return 1;
+    return b.year - a.year;
+  });
+  for (const snap of sortedSnapshots) {
+    lines.push(
+      snap.year === null
+        ? "### Current Profile"
+        : `### ${snap.year} Snapshot`
+    );
+    const fields: Array<[string, string]> = [
+      ["Personality & Values", snap.personality_values],
+      ["Interests & Hobbies", snap.interests_hobbies],
+      ["Things I Believe In", snap.beliefs],
+      ["Things I Want to Learn", snap.want_to_learn],
+      ["My Strengths & Weaknesses", snap.strengths_weaknesses],
+      ["My Changing Perspectives", snap.changing_perspectives],
+    ];
+    for (const [label, val] of fields) {
+      if (val.trim()) {
+        lines.push(`#### ${label}`);
+        lines.push(val.trim());
+        lines.push("");
+      }
     }
   }
 

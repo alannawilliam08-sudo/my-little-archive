@@ -1,4 +1,11 @@
-import type { JournalEntry, MemoryItem, YearEntry } from "@/types/archive";
+import type {
+  AboutSnapshot,
+  JournalEntry,
+  LetterItem,
+  MemoryItem,
+  VisionItem,
+  YearEntry,
+} from "@/types/archive";
 
 export const SEED_JOURNALS: JournalEntry[] = [
   {
@@ -288,5 +295,261 @@ export const SEED_YEARS: YearEntry[] = [
     direct_photos: [],
     created_at: "2024-01-05T10:00:00Z",
     updated_at: "2024-12-28T20:00:00Z",
+  },
+];
+
+
+// -----------------------------------------------------------------------------
+// Phase 2: Self-Discovery Soulful Bilingual Seed Data
+// -----------------------------------------------------------------------------
+
+export const SEED_VISION_ITEMS: VisionItem[] = [
+  // 2027 Vision Board (Current / Upcoming Year)
+  {
+    id: "vis-2027-01",
+    year: 2027,
+    type: "image",
+    title: null,
+    content: "Slow highland mornings — a quiet week in Đà Lạt with only a notebook & film camera",
+    image_url: "/demo-memories/dalat-morning.svg",
+    deadline: "2027-08-01",
+    is_realized: false,
+    realized_note: null,
+    created_at: "2027-01-01T08:00:00Z",
+  },
+  {
+    id: "vis-2027-02",
+    year: 2027,
+    type: "quote",
+    title: null,
+    content:
+      "“Đi thật chậm để kịp nghe lòng mình lên tiếng, và giữ lại những điều dịu dàng nhất.”\n— Walk slowly enough to hear your own heart speak.",
+    image_url: null,
+    deadline: null,
+    is_realized: false,
+    realized_note: null,
+    created_at: "2027-01-01T08:05:00Z",
+  },
+  {
+    id: "vis-2027-03",
+    year: 2027,
+    type: "goal",
+    title: "Cook a full Sunday family meal from scratch",
+    content:
+      "Learn Mẹ's braised claypot fish recipe by heart and invite everyone over without rushing.",
+    image_url: null,
+    deadline: "2027-05-15",
+    is_realized: false,
+    realized_note: null,
+    created_at: "2027-01-01T08:10:00Z",
+  },
+  {
+    id: "vis-2027-04",
+    year: 2027,
+    type: "image",
+    title: null,
+    content: "Read by the rainy window every Sunday afternoon without checking notifications",
+    image_url: "/demo-memories/rainy-window.svg",
+    deadline: null,
+    is_realized: false,
+    realized_note: null,
+    created_at: "2027-01-01T08:15:00Z",
+  },
+  {
+    id: "vis-2027-05",
+    year: 2027,
+    type: "goal",
+    title: "Learn watercolor sketching & finish one travel sketchbook",
+    content:
+      "Not to draw perfectly—just to sit on park benches and notice light, rooftops, and trees.",
+    image_url: null,
+    deadline: "2027-11-30",
+    is_realized: false,
+    realized_note: null,
+    created_at: "2027-01-01T08:20:00Z",
+  },
+
+  // 2026 Vision Board (Mostly Realized — great for Compare Years!)
+  {
+    id: "vis-2026-01",
+    year: 2026,
+    type: "image",
+    title: null,
+    content: "Coastal golden-hour bicycle ride with wildflowers in the basket",
+    image_url: "/demo-memories/golden-bike.svg",
+    deadline: "2026-08-30",
+    is_realized: true,
+    realized_note:
+      "Happened in July along Bãi Sau, Vũng Tàu with Huy and Vy—the sky turned peach right as we parked by the sea wall.",
+    created_at: "2026-01-03T09:00:00Z",
+  },
+  {
+    id: "vis-2026-02",
+    year: 2026,
+    type: "goal",
+    title: "Finish my capstone project with calm, rested mornings",
+    content:
+      "No all-nighters. Protect sleep and trust steady, gentle progress.",
+    image_url: null,
+    deadline: "2026-11-20",
+    is_realized: true,
+    realized_note:
+      "Slept seven full hours the night before presenting in November—felt lighter and prouder than ever.",
+    created_at: "2026-01-05T10:00:00Z",
+  },
+  {
+    id: "vis-2026-03",
+    year: 2026,
+    type: "quote",
+    title: null,
+    content:
+      "“You do not have to earn rest. A quiet morning is already a complete gift.”",
+    image_url: null,
+    deadline: null,
+    is_realized: true,
+    realized_note:
+      "Truly lived this during our misty December mornings in Đà Lạt.",
+    created_at: "2026-01-06T10:00:00Z",
+  },
+  {
+    id: "vis-2026-04",
+    year: 2026,
+    type: "image",
+    title: null,
+    content: "Walk under Hanoi's autumn leaves with warm cốm non",
+    image_url: "/demo-memories/hanoi-autumn.svg",
+    deadline: "2026-10-31",
+    is_realized: true,
+    realized_note:
+      "October 8 on Phan Đình Phùng street—one of the warmest afternoons of the whole year.",
+    created_at: "2026-01-10T10:00:00Z",
+  },
+
+  // 2025 Vision Board
+  {
+    id: "vis-2025-01",
+    year: 2025,
+    type: "image",
+    title: null,
+    content: "Create a cozy late-night desk corner with warm brass lamp light",
+    image_url: "/demo-memories/night-desk.svg",
+    deadline: "2025-06-01",
+    is_realized: true,
+    realized_note:
+      "Found a vintage sage-shaded lamp at a flea market and made it my favorite sanctuary.",
+    created_at: "2025-01-04T09:00:00Z",
+  },
+  {
+    id: "vis-2025-02",
+    year: 2025,
+    type: "goal",
+    title: "Read 24 books purely for curiosity & joy",
+    content: "Let go of books that feel like chores; savor essays, poetry, and quiet novels.",
+    image_url: null,
+    deadline: "2025-12-31",
+    is_realized: true,
+    realized_note: "Finished book #24 on a rainy afternoon in late December.",
+    created_at: "2025-01-04T09:15:00Z",
+  },
+];
+
+export const SEED_LETTERS: LetterItem[] = [
+  {
+    id: "ltr-2027-yearend",
+    title: "To Myself at the End of 2027",
+    recipient_type: "future_self",
+    content:
+      "Dear Future Me,\n\nI am writing this on the quiet morning of January 1st with jasmine tea beside the keyboard. Right now, I don't know which paths opened up or which plans gently changed shape—and that's okay.\n\nI hope you still protected your slow Sunday mornings, still took photos of ordinary light on walls, and remembered to call home just to hear everyone's voices. Whatever unfolded this year, I am proud of how gently you carried yourself through it.",
+    written_date: "2027-01-01",
+    unlock_date: "2027-12-31",
+    is_opened: false,
+    created_at: "2027-01-01T07:30:00Z",
+  },
+  {
+    id: "ltr-2027-birthday",
+    title: "Mở vào ngày sinh nhật năm 2027",
+    recipient_type: "birthday",
+    content:
+      "Chúc mừng sinh nhật cậu của một tuổi mới thật dịu dàng.\n\nMong rằng hôm nay cậu đã tự thưởng cho mình một chiếc bánh nhỏ, một buổi chiều không vội vã, và biết ơn chính mình vì đã đi qua biết bao mùa nắng mưa mà vẫn giữ được trái tim ấm áp.",
+    written_date: "2026-10-15",
+    unlock_date: "2027-10-15",
+    is_opened: false,
+    created_at: "2026-10-15T21:00:00Z",
+  },
+  {
+    id: "ltr-2026-unlocked",
+    title: "A Time Capsule from New Year's Eve 2025",
+    recipient_type: "year_end",
+    content:
+      "Dear Me in a Year,\n\nIt's almost midnight on December 31, 2025. My desk lamp is casting a warm amber circle over a brand-new cream notebook, and the street outside is finally quiet.\n\nRight now, you're a little nervous about your capstone project and wondering whether you'll ever feel truly settled in your own rhythm. If you're reading this now, you already made it across the entire year! Take a moment to look at your 2026 Dream Board—even if only half of it came true, I hope you're smiling at how much softer and braver you've become.\n\nWith love from a year ago,\nYourself",
+    written_date: "2025-12-31",
+    unlock_date: "2026-12-31",
+    is_opened: false,
+    created_at: "2025-12-31T23:30:00Z",
+  },
+  {
+    id: "ltr-past-self",
+    title: "Gửi chính mình của những ngày chênh vênh",
+    recipient_type: "past_self",
+    content:
+      "Cậu thân mến,\n\nCảm ơn cậu vì những buổi tối ngồi một mình bên cửa sổ mưa nhưng vẫn không bỏ cuộc, vẫn kiên nhẫn viết tiếp từng trang nhật ký nhỏ. Những điều từng làm cậu lo lắng đến mất ngủ hóa ra lại dạy cậu cách lắng nghe bản thân sâu sắc hơn.\n\nBây giờ mọi thứ đã yên hơn rất nhiều rồi. Cậu có thể thở phào nhẹ nhõm được rồi nhé.",
+    written_date: "2026-11-22",
+    unlock_date: "2026-11-22",
+    is_opened: true,
+    created_at: "2026-11-22T20:15:00Z",
+  },
+];
+
+export const SEED_ABOUT_SNAPSHOTS: AboutSnapshot[] = [
+  {
+    id: "abt-current",
+    year: null,
+    personality_values:
+      "Warm introvert who recharges in quiet sunlit rooms and deep one-on-one conversations. I value honesty, gentleness, curiosity, and keeping promises to myself as carefully as I keep them to others.",
+    interests_hobbies:
+      "Analog & instant photography, brewing slow drip coffee (cà phê phin), collecting old postcards, rainy-day reading, watercolor sketching, and long evening walks without headphones.",
+    beliefs:
+      "Ordinary days deserve to be remembered just as lovingly as milestones. Growth doesn't have to look loud or hurried—most meaningful shifts happen quietly.",
+    want_to_learn:
+      "Loose watercolor landscapes, cooking Mẹ's family recipes without measuring cups, conversational Japanese, and playing gentle fingerstyle guitar.",
+    strengths_weaknesses:
+      "Strengths: Empathetic listener, notices subtle visual details, steady under calm preparation.\nGrowing edges: Sometimes overthinks before starting, and still learning not to apologize for needing quiet rest.",
+    changing_perspectives:
+      "I used to equate a packed schedule with a meaningful life. Lately I'm realizing that spaciousness, lingering at the dinner table, and unhurried curiosity matter far more.",
+    updated_at: "2027-01-01T08:45:00Z",
+  },
+  {
+    id: "abt-2026",
+    year: 2026,
+    personality_values:
+      "Learning to balance ambition with stillness. Valuing kindness, authentic friendships, and showing up consistently without burning out.",
+    interests_hobbies:
+      "Journaling by desk lamp, weekend coffee shops, film photography in Đà Lạt and Hà Nội, indie acoustic playlists, and cooking simple soups.",
+    beliefs:
+      "Rest is part of the work. Small check-ins keep the people you love close across any distance.",
+    want_to_learn:
+      "How to present ideas calmly, basic analog film development, and baking sourdough bread.",
+    strengths_weaknesses:
+      "Strengths: Thoughtful planner, deeply loyal friend, patient problem solver.\nGrowing edges: Saying yes too quickly out of habit, worrying about uncertain timelines.",
+    changing_perspectives:
+      "Started seeing detours and quiet seasons as roots growing underground rather than wasted time.",
+    updated_at: "2026-12-30T19:00:00Z",
+  },
+  {
+    id: "abt-2025",
+    year: 2025,
+    personality_values:
+      "Curious, independent, still discovering what feels truly mine versus what I borrowed from expectations around me.",
+    interests_hobbies:
+      "Reading fiction late at night, solo museum visits, collecting café receipts and train tickets in a shoebox.",
+    beliefs:
+      "Enjoying your own company is one of the best superpowers you can build.",
+    want_to_learn:
+      "Cooking beyond five comfort dishes, organizing personal photos thoughtfully, and speaking up more clearly.",
+    strengths_weaknesses:
+      "Strengths: Adaptable, observant, quick to find beauty in small places.\nGrowing edges: Trying to be everywhere at once and comparing timelines with peers.",
+    changing_perspectives:
+      "Realized that outgrowing certain routines or circles doesn't erase the warmth of what they meant.",
+    updated_at: "2025-12-31T22:00:00Z",
   },
 ];
