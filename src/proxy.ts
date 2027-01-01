@@ -4,12 +4,32 @@ import { isSupabaseConfigured, PREVIEW_COOKIE_NAME } from "@/lib/supabase/config
 
 const PUBLIC_PATHS = ["/login", "/auth/callback"];
 
+function copyCookies(source: NextResponse, target: NextResponse) {
+  source.cookies.getAll().forEach((cookie) => {
+    target.cookies.set(cookie);
+  });
+  return target;
+}
+
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
+
+  // If Supabase redirects an OAuth or email-verification PKCE `code` to `/` or `/login`
+  // instead of `/auth/callback`, forward it directly to `/auth/callback` so login completes and lands on `/`.
+  if (pathname !== "/auth/callback" && searchParams.has("code")) {
+    const callbackUrl = request.nextUrl.clone();
+    callbackUrl.pathname = "/auth/callback";
+    return NextResponse.redirect(callbackUrl);
+  }
 
   const isPublicPath = PUBLIC_PATHS.some(
     (path) => pathname === path || pathname.startsWith(`${path}/`)
   );
+
+  // Let `/auth/callback` run untouched so it can exchange the code and set auth cookies cleanly.
+  if (pathname === "/auth/callback" || pathname.startsWith("/auth/callback/")) {
+    return NextResponse.next({ request });
+  }
 
   const isPreviewMode = request.cookies.get(PREVIEW_COOKIE_NAME)?.value === "1";
 
@@ -52,18 +72,20 @@ export async function proxy(request: NextRequest) {
 
   const isAllowed = hasLiveUser || isPreviewMode;
 
+  // Unauthenticated users are always redirected cleanly to `/login`
   if (!isAllowed && !isPublicPath) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
-    loginUrl.searchParams.set("next", pathname);
-    return NextResponse.redirect(loginUrl);
+    loginUrl.search = "";
+    return copyCookies(response, NextResponse.redirect(loginUrl));
   }
 
+  // Authenticated users visiting `/login` are always redirected straight to Home (`/`)
   if (isAllowed && pathname === "/login") {
     const homeUrl = request.nextUrl.clone();
     homeUrl.pathname = "/";
-    homeUrl.searchParams.delete("next");
-    return NextResponse.redirect(homeUrl);
+    homeUrl.search = "";
+    return copyCookies(response, NextResponse.redirect(homeUrl));
   }
 
   return response;

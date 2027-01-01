@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { BookHeart, Feather, Lock, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -9,6 +9,10 @@ import {
 } from "@/lib/supabase/config";
 import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+
+function clearPreviewCookie() {
+  document.cookie = `${PREVIEW_COOKIE_NAME}=; path=/; max-age=0; samesite=lax`;
+}
 
 export default function LoginPage() {
   const { t } = useLanguage();
@@ -21,9 +25,33 @@ export default function LoginPage() {
 
   const supabaseReady = isSupabaseConfigured();
 
+  // Handle OAuth hash-fragment sessions or already-active sessions, and surface callback errors
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error")) {
+      setErrorMsg(t.auth.invalidCredentials);
+    }
+
+    const supabase = createClient();
+    if (!supabase) return;
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session) {
+        clearPreviewCookie();
+        window.location.replace("/");
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [t.auth.invalidCredentials]);
+
   const handleEnterPreview = () => {
     document.cookie = `${PREVIEW_COOKIE_NAME}=1; path=/; max-age=2592000; samesite=lax`;
-    window.location.href = "/";
+    window.location.replace("/");
   };
 
   const handleEmailAuth = async (e: React.FormEvent) => {
@@ -40,18 +68,18 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data, error } = await supabase.auth.signInWithPassword({
           email,
           password,
         });
         if (error) {
           setErrorMsg(error.message || t.auth.invalidCredentials);
-        } else {
-          document.cookie = `${PREVIEW_COOKIE_NAME}=; path=/; max-age=0; samesite=lax`;
-          window.location.href = "/";
+        } else if (data.session) {
+          clearPreviewCookie();
+          window.location.replace("/");
         }
       } else {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
@@ -60,6 +88,10 @@ export default function LoginPage() {
         });
         if (error) {
           setErrorMsg(error.message);
+        } else if (data.session) {
+          // Email confirmation is disabled in Supabase — user is signed in immediately
+          clearPreviewCookie();
+          window.location.replace("/");
         } else {
           setInfoMsg(t.auth.checkEmail);
         }
